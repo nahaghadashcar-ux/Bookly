@@ -1,690 +1,311 @@
 <!DOCTYPE html>
-<!-- saved from url=(0088)file:///D:/Documents/%E2%80%8F%E2%80%8F%D7%94%D7%95%D7%A8%D7%93%D7%95%D7%AA/index_1.html -->
-<html lang="he" dir="rtl" style="--primary: #1a6b5a; --accent: #f0a500;"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TorBook — הזמן תור בקלות</title>
-
-  <!-- ============================================================
-       ⚙️  הגדרות האתר — ערוך כאן בקלות
-       ============================================================ -->
-  <script>
-    const SITE_CONFIG = {
-      siteName:    "TorBook",           /* שם האתר */
-      siteTagline: "הזמן תור בקלות",   /* כיתוב משנה */
-      primaryColor:"#1a6b5a",           /* צבע ראשי */
-      accentColor: "#f0a500",           /* צבע הדגשה */
-      currency:    "₪",                 /* סמל מטבע */
-      phoneRequired: true,              /* חובת טלפון בהרשמה */
-      addressRequired: true,            /* חובת כתובת בהרשמה */
-    };
-  </script>
-
-  <!-- Google Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com/">
-  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-  <link href="./index_files/css2" rel="stylesheet">
-
+  <title>Bookly — הזמן תור בקלות</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    /* ============================================================
-       🎨  CSS VARIABLES — שנה צבעים ועיצוב כאן
-       ============================================================ */
     :root {
-      --primary:        #1a6b5a;
-      --primary-light:  #e8f5f1;
-      --primary-dark:   #0f4538;
-      --accent:         #f0a500;
-      --accent-light:   #fff8e7;
-      --bg:             #f7f8fa;
-      --surface:        #ffffff;
-      --border:         #e2e8f0;
-      --text:           #1a202c;
-      --text-muted:     #718096;
-      --danger:         #e53e3e;
-      --success:        #38a169;
-      --radius-sm:      6px;
-      --radius-md:      12px;
-      --radius-lg:      20px;
-      --shadow-sm:      0 1px 3px rgba(0,0,0,.08);
-      --shadow-md:      0 4px 16px rgba(0,0,0,.10);
-      --shadow-lg:      0 8px 32px rgba(0,0,0,.12);
-      --font:           'Heebo', sans-serif;
+      --primary:       #1a6b5a;
+      --primary-light: #e8f5f1;
+      --primary-dark:  #0f4538;
+      --accent:        #f0a500;
+      --accent-light:  #fff8e7;
+      --bg:            #f7f8fa;
+      --surface:       #ffffff;
+      --border:        #e2e8f0;
+      --text:          #1a202c;
+      --text-muted:    #718096;
+      --danger:        #e53e3e;
+      --danger-light:  #fff5f5;
+      --success:       #38a169;
+      --success-light: #f0fff4;
+      --radius-sm:     6px;
+      --radius-md:     12px;
+      --radius-lg:     20px;
+      --shadow-sm:     0 1px 3px rgba(0,0,0,.08);
+      --shadow-md:     0 4px 16px rgba(0,0,0,.10);
+      --shadow-lg:     0 8px 32px rgba(0,0,0,.12);
+      --font:          'Heebo', sans-serif;
     }
-
-    /* ============================================================
-       🔧  BASE RESET
-       ============================================================ */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: var(--font);
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.6;
-    }
+    body { font-family: var(--font); background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.6; }
     a { color: var(--primary); text-decoration: none; }
     button { cursor: pointer; font-family: var(--font); }
     input, select, textarea { font-family: var(--font); }
 
-    /* ============================================================
-       🏠  HEADER / NAVBAR
-       ============================================================ */
-    .header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky; top: 0; z-index: 100;
-      box-shadow: var(--shadow-sm);
-    }
-    .header-inner {
-      max-width: 1200px; margin: 0 auto;
-      padding: 0 1.5rem;
-      height: 64px;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .logo {
-      font-size: 1.6rem; font-weight: 800;
-      color: var(--primary);
-      display: flex; align-items: center; gap: .4rem;
-    }
-    .logo span { color: var(--accent); }
+    /* HEADER */
+    .header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow-sm); }
+    .header-inner { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-size: 1.7rem; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: .3rem; cursor: pointer; }
+    .logo em { color: var(--accent); font-style: normal; }
     .nav-actions { display: flex; gap: .75rem; align-items: center; }
-    .btn-outline {
-      border: 1.5px solid var(--primary);
-      color: var(--primary);
-      background: transparent;
-      padding: .45rem 1.1rem;
-      border-radius: var(--radius-sm);
-      font-size: .9rem; font-weight: 500;
-      transition: all .18s;
-    }
+    .btn-outline { border: 1.5px solid var(--primary); color: var(--primary); background: transparent; padding: .45rem 1.1rem; border-radius: var(--radius-sm); font-size: .9rem; font-weight: 500; transition: all .18s; }
     .btn-outline:hover { background: var(--primary-light); }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: .5rem 1.3rem;
-      border-radius: var(--radius-sm);
-      font-size: .9rem; font-weight: 600;
-      transition: background .18s;
-    }
+    .btn-primary { background: var(--primary); color: #fff; border: none; padding: .5rem 1.3rem; border-radius: var(--radius-sm); font-size: .9rem; font-weight: 600; transition: background .18s; }
     .btn-primary:hover { background: var(--primary-dark); }
-    .btn-accent {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: .5rem 1.3rem;
-      border-radius: var(--radius-sm);
-      font-size: .9rem; font-weight: 600;
-      transition: opacity .18s;
-    }
+    .btn-accent { background: var(--accent); color: #fff; border: none; padding: .5rem 1.3rem; border-radius: var(--radius-sm); font-size: .9rem; font-weight: 600; transition: opacity .18s; }
     .btn-accent:hover { opacity: .88; }
-    .user-menu {
-      display: flex; align-items: center; gap: .6rem;
-    }
-    .user-avatar {
-      width: 36px; height: 36px; border-radius: 50%;
-      background: var(--primary);
-      color: #fff; font-weight: 700; font-size: .9rem;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer;
-    }
+    .btn-danger { background: var(--danger); color: #fff; border: none; padding: .45rem 1rem; border-radius: var(--radius-sm); font-size: .85rem; font-weight: 600; }
+    .user-menu { display: flex; align-items: center; gap: .6rem; }
+    .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 700; font-size: .9rem; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .user-name { font-weight: 600; font-size: .92rem; }
 
-    /* ============================================================
-       📐  LAYOUT HELPERS
-       ============================================================ */
+    /* LAYOUT */
     .container { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem; }
     .page { display: none; }
     .page.active { display: block; }
 
-    /* ============================================================
-       🏆  HERO SECTION
-       ============================================================ */
-    .hero {
-      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, #2d8f74 100%);
-      color: #fff;
-      padding: 5rem 1.5rem 4rem;
-      text-align: center;
-    }
+    /* HERO */
+    .hero { background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, #2d8f74 100%); color: #fff; padding: 5rem 1.5rem 4rem; text-align: center; }
     .hero h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: .75rem; }
     .hero p  { font-size: 1.2rem; opacity: .88; margin-bottom: 2rem; }
-    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-    .btn-hero-white {
-      background: #fff; color: var(--primary);
-      border: none; padding: .75rem 2rem;
-      border-radius: var(--radius-sm); font-size: 1rem; font-weight: 700;
-      transition: opacity .18s;
-    }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
+    .btn-hero-white { background: #fff; color: var(--primary); border: none; padding: .75rem 2rem; border-radius: var(--radius-sm); font-size: 1rem; font-weight: 700; }
     .btn-hero-white:hover { opacity: .9; }
-    .btn-hero-outline {
-      background: transparent; color: #fff;
-      border: 2px solid rgba(255,255,255,.7);
-      padding: .75rem 2rem;
-      border-radius: var(--radius-sm); font-size: 1rem; font-weight: 700;
-      transition: all .18s;
-    }
+    .btn-hero-outline { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.7); padding: .75rem 2rem; border-radius: var(--radius-sm); font-size: 1rem; font-weight: 700; }
     .btn-hero-outline:hover { background: rgba(255,255,255,.12); }
+    .search-bar { background: var(--surface); border-radius: var(--radius-md); box-shadow: var(--shadow-md); display: flex; gap: .5rem; padding: .5rem; max-width: 600px; margin: 2rem auto 0; }
+    .search-bar input { flex: 1; border: none; outline: none; font-size: 1rem; padding: .5rem .75rem; background: transparent; }
+    .search-bar button { background: var(--primary); color: #fff; border: none; padding: .6rem 1.4rem; border-radius: var(--radius-sm); font-size: .95rem; font-weight: 600; }
 
-    /* ============================================================
-       🔍  SEARCH BAR
-       ============================================================ */
-    .search-bar {
-      background: var(--surface);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-md);
-      display: flex; gap: .5rem;
-      padding: .5rem;
-      max-width: 600px; margin: 2rem auto 0;
-    }
-    .search-bar input {
-      flex: 1; border: none; outline: none;
-      font-size: 1rem; padding: .5rem .75rem;
-      background: transparent;
-    }
-    .search-bar button {
-      background: var(--primary); color: #fff;
-      border: none; padding: .6rem 1.4rem;
-      border-radius: var(--radius-sm); font-size: .95rem; font-weight: 600;
-    }
-
-    /* ============================================================
-       🃏  CARDS GRID
-       ============================================================ */
-    .section-title {
-      font-size: 1.5rem; font-weight: 700;
-      margin-bottom: 1.5rem;
-      display: flex; align-items: center; gap: .5rem;
-    }
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.25rem;
-    }
-    .card {
-      background: var(--surface);
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      transition: box-shadow .2s, transform .2s;
-      cursor: pointer;
-    }
-    .card:hover {
-      box-shadow: var(--shadow-md);
-      transform: translateY(-2px);
-    }
-    .card-cover {
-      height: 140px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 3rem;
-      background: var(--primary-light);
-    }
+    /* CARDS */
+    .section-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem; display: flex; align-items: center; gap: .5rem; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
+    .card { background: var(--surface); border-radius: var(--radius-md); border: 1px solid var(--border); overflow: hidden; transition: box-shadow .2s, transform .2s; cursor: pointer; }
+    .card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .card-cover { height: 140px; display: flex; align-items: center; justify-content: center; font-size: 3rem; background: var(--primary-light); }
     .card-body { padding: 1rem 1.1rem; }
     .card-title { font-weight: 700; font-size: 1.05rem; margin-bottom: .25rem; }
     .card-subtitle { color: var(--text-muted); font-size: .88rem; margin-bottom: .6rem; }
-    .card-meta {
-      display: flex; gap: 1rem;
-      font-size: .82rem; color: var(--text-muted);
-    }
-    .badge {
-      display: inline-block;
-      padding: .2rem .65rem;
-      border-radius: 99px;
-      font-size: .78rem; font-weight: 600;
-    }
-    .badge-green { background: #e6f7ee; color: #276749; }
-    .badge-orange{ background: #fff3cd; color: #856404; }
-    .badge-blue  { background: #dbeafe; color: #1e40af; }
-    .badge-gray  { background: #f1f5f9; color: #475569; }
+    .card-meta { display: flex; gap: 1rem; font-size: .82rem; color: var(--text-muted); }
+    .badge { display: inline-block; padding: .2rem .65rem; border-radius: 99px; font-size: .78rem; font-weight: 600; }
+    .badge-green  { background: #e6f7ee; color: #276749; }
+    .badge-orange { background: #fff3cd; color: #856404; }
+    .badge-blue   { background: #dbeafe; color: #1e40af; }
+    .badge-gray   { background: #f1f5f9; color: #475569; }
+    .badge-red    { background: #fee2e2; color: #991b1b; }
 
-    /* ============================================================
-       📋  CATEGORIES CHIPS
-       ============================================================ */
-    .categories {
-      display: flex; gap: .6rem; flex-wrap: wrap;
-      margin-bottom: 2rem;
-    }
-    .cat-chip {
-      padding: .4rem 1rem;
-      border-radius: 99px;
-      border: 1.5px solid var(--border);
-      font-size: .88rem; font-weight: 500;
-      background: var(--surface);
-      cursor: pointer; transition: all .15s;
-    }
-    .cat-chip.active, .cat-chip:hover {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
+    /* CATEGORIES */
+    .categories { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .cat-chip { padding: .4rem 1rem; border-radius: 99px; border: 1.5px solid var(--border); font-size: .88rem; font-weight: 500; background: var(--surface); cursor: pointer; transition: all .15s; }
+    .cat-chip.active, .cat-chip:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
 
-    /* ============================================================
-       📝  MODAL / OVERLAY
-       ============================================================ */
-    .overlay {
-      display: none; position: fixed; inset: 0;
-      background: rgba(0,0,0,.45);
-      z-index: 200;
-      align-items: center; justify-content: center;
-    }
+    /* MODAL */
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 200; align-items: center; justify-content: center; }
     .overlay.open { display: flex; }
-    .modal {
-      background: var(--surface);
-      border-radius: var(--radius-lg);
-      padding: 2rem 2.2rem;
-      width: min(480px, 95vw);
-      max-height: 90vh;
-      overflow-y: auto;
-      position: relative;
-      box-shadow: var(--shadow-lg);
-    }
+    .modal { background: var(--surface); border-radius: var(--radius-lg); padding: 2rem 2.2rem; width: min(520px, 95vw); max-height: 92vh; overflow-y: auto; position: relative; box-shadow: var(--shadow-lg); }
     .modal h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 1.5rem; }
-    .modal-close {
-      position: absolute; top: 1rem; left: 1rem;
-      background: transparent; border: none;
-      font-size: 1.4rem; color: var(--text-muted);
-      cursor: pointer;
-    }
+    .modal-close { position: absolute; top: 1rem; left: 1rem; background: transparent; border: none; font-size: 1.4rem; color: var(--text-muted); cursor: pointer; }
     .modal-close:hover { color: var(--text); }
 
-    /* ============================================================
-       📄  FORM ELEMENTS
-       ============================================================ */
+    /* FORMS */
     .form-group { margin-bottom: 1rem; }
-    .form-group label {
-      display: block; font-size: .88rem; font-weight: 600;
-      color: var(--text); margin-bottom: .35rem;
-    }
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: .65rem .9rem;
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-sm);
-      font-size: .95rem;
-      transition: border-color .15s;
-      outline: none;
-      background: var(--bg);
-      color: var(--text);
-    }
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      border-color: var(--primary);
-      background: var(--surface);
-    }
+    .form-group label { display: block; font-size: .88rem; font-weight: 600; color: var(--text); margin-bottom: .35rem; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: .65rem .9rem; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: .95rem; transition: border-color .15s; outline: none; background: var(--bg); color: var(--text); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary); background: var(--surface); }
     .form-group textarea { resize: vertical; min-height: 80px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
     .form-hint { font-size: .8rem; color: var(--text-muted); margin-top: .25rem; }
-    .form-divider {
-      text-align: center; color: var(--text-muted);
-      font-size: .85rem; margin: .75rem 0;
-      position: relative;
-    }
-    .form-divider::before, .form-divider::after {
-      content: "";
-      position: absolute; top: 50%;
-      width: 40%; height: 1px;
-      background: var(--border);
-    }
-    .form-divider::before { right: 0; }
-    .form-divider::after  { left: 0; }
-    .checkbox-row {
-      display: flex; align-items: center; gap: .5rem;
-      font-size: .88rem; color: var(--text-muted);
-    }
-    .btn-full {
-      width: 100%; padding: .75rem;
-      font-size: 1rem; font-weight: 700;
-      border-radius: var(--radius-sm);
-    }
-    .error-msg {
-      color: var(--danger); font-size: .83rem;
-      margin-top: .25rem; display: none;
-    }
+    .checkbox-row { display: flex; align-items: center; gap: .5rem; font-size: .88rem; color: var(--text-muted); }
+    .btn-full { width: 100%; padding: .75rem; font-size: 1rem; font-weight: 700; border-radius: var(--radius-sm); }
+    .error-msg { color: var(--danger); font-size: .83rem; margin-top: .25rem; display: none; }
     .error-msg.show { display: block; }
-    .alert {
-      padding: .75rem 1rem;
-      border-radius: var(--radius-sm);
-      font-size: .9rem;
-      margin-bottom: 1rem;
-      display: none;
-    }
+    .alert { padding: .75rem 1rem; border-radius: var(--radius-sm); font-size: .9rem; margin-bottom: 1rem; display: none; }
     .alert.show { display: block; }
     .alert-danger  { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     .alert-success { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .form-divider { text-align: center; color: var(--text-muted); font-size: .85rem; margin: .75rem 0; }
 
-    /* ============================================================
-       📆  APPOINTMENTS MANAGEMENT
-       ============================================================ */
-    .time-slots {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
-      gap: .5rem;
-      margin: .75rem 0;
-    }
-    .time-slot {
-      padding: .45rem;
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-sm);
-      text-align: center;
-      font-size: .88rem; font-weight: 500;
-      cursor: pointer; transition: all .15s;
-    }
-    .time-slot.available:hover {
-      border-color: var(--primary);
-      background: var(--primary-light);
-      color: var(--primary);
-    }
-    .time-slot.selected {
-      border-color: var(--primary);
-      background: var(--primary);
-      color: #fff;
-    }
-    .time-slot.booked {
-      background: var(--bg);
-      color: var(--text-muted);
-      cursor: not-allowed;
-      opacity: .6;
-      text-decoration: line-through;
-    }
-
-    /* ============================================================
-       👤  PROFILE / DASHBOARD
-       ============================================================ */
-    .profile-header {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 1.5rem 2rem;
-      display: flex; align-items: center; gap: 1.5rem;
-      margin-bottom: 2rem;
-      box-shadow: var(--shadow-sm);
-    }
-    .profile-avatar {
-      width: 72px; height: 72px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #fff; font-size: 1.8rem; font-weight: 700;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-    }
-    .profile-info h2 { font-size: 1.3rem; font-weight: 700; }
-    .profile-info p  { color: var(--text-muted); font-size: .9rem; }
-    .tabs {
-      display: flex; gap: 0;
-      border-bottom: 2px solid var(--border);
-      margin-bottom: 1.5rem;
-    }
-    .tab-btn {
-      padding: .65rem 1.4rem;
-      border: none; background: transparent;
-      font-size: .95rem; font-weight: 500;
-      color: var(--text-muted); cursor: pointer;
-      border-bottom: 2px solid transparent;
-      margin-bottom: -2px; transition: all .15s;
-    }
-    .tab-btn.active {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
-      font-weight: 600;
-    }
+    /* TABS */
+    .tabs { display: flex; gap: 0; border-bottom: 2px solid var(--border); margin-bottom: 1.5rem; }
+    .tab-btn { padding: .65rem 1.4rem; border: none; background: transparent; font-size: .95rem; font-weight: 500; color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all .15s; }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    .appt-row {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: .9rem 1.2rem;
-      margin-bottom: .6rem;
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 1rem;
-    }
+    /* PROFILE / DASHBOARD */
+    .profile-header { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.5rem 2rem; display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem; box-shadow: var(--shadow-sm); }
+    .profile-avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 1.8rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .profile-info h2 { font-size: 1.3rem; font-weight: 700; }
+    .profile-info p  { color: var(--text-muted); font-size: .9rem; }
+    .appt-row { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: .9rem 1.2rem; margin-bottom: .6rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
     .appt-row .appt-info { flex: 1; }
     .appt-row .appt-time { font-size: .85rem; color: var(--text-muted); }
     .appt-row .appt-name { font-weight: 600; }
 
-    /* ============================================================
-       🗓️  CALENDAR PICKER
-       ============================================================ */
-    .calendar {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      background: var(--surface);
-      margin-bottom: 1rem;
-    }
-    .cal-header {
-      background: var(--primary);
-      color: #fff;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: .75rem 1rem;
-    }
-    .cal-header button {
-      background: transparent; border: none; color: #fff;
-      font-size: 1.2rem; cursor: pointer;
-    }
+    /* STATS */
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.1rem; text-align: center; }
+    .stat-card .stat-num { font-size: 2rem; font-weight: 800; color: var(--primary); }
+    .stat-card .stat-lbl { font-size: .82rem; color: var(--text-muted); margin-top: .2rem; }
+
+    /* TIME SLOTS */
+    .time-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: .5rem; margin: .75rem 0; }
+    .time-slot { padding: .45rem; border: 1.5px solid var(--border); border-radius: var(--radius-sm); text-align: center; font-size: .88rem; font-weight: 500; cursor: pointer; transition: all .15s; }
+    .time-slot.available:hover { border-color: var(--primary); background: var(--primary-light); color: var(--primary); }
+    .time-slot.selected { border-color: var(--primary); background: var(--primary); color: #fff; }
+    .time-slot.booked { background: var(--bg); color: var(--text-muted); cursor: not-allowed; opacity: .6; text-decoration: line-through; }
+    .time-slot.break { background: #fff8e7; color: #856404; border-color: #f0a500; cursor: not-allowed; font-size: .78rem; }
+
+    /* BOOKING CALENDAR */
+    .calendar { border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: var(--surface); margin-bottom: 1rem; }
+    .cal-header { background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: .75rem 1rem; }
+    .cal-header button { background: transparent; border: none; color: #fff; font-size: 1.2rem; cursor: pointer; }
     .cal-header span { font-weight: 600; }
-    .cal-grid {
-      display: grid; grid-template-columns: repeat(7, 1fr);
-    }
-    .cal-cell {
-      padding: .6rem .2rem;
-      text-align: center;
-      font-size: .85rem;
-      cursor: pointer;
-      transition: background .12s;
-    }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+    .cal-cell { padding: .6rem .2rem; text-align: center; font-size: .85rem; cursor: pointer; transition: background .12s; }
     .cal-cell.header  { font-weight: 600; background: var(--bg); color: var(--text-muted); font-size: .78rem; }
     .cal-cell.empty   { cursor: default; }
     .cal-cell.today   { font-weight: 700; color: var(--primary); }
     .cal-cell.selected{ background: var(--primary); color: #fff; border-radius: 4px; font-weight: 700; }
     .cal-cell.has-slots{ background: var(--primary-light); color: var(--primary); font-weight: 600; }
+    .cal-cell.no-slots{ background: #fee2e2; color: var(--danger); font-weight: 600; }
     .cal-cell:not(.header):not(.empty):hover:not(.selected) { background: var(--bg); }
 
-    /* ============================================================
-       📊  STAT CARDS
-       ============================================================ */
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 1.1rem;
-      text-align: center;
-    }
-    .stat-card .stat-num { font-size: 2rem; font-weight: 800; color: var(--primary); }
-    .stat-card .stat-lbl { font-size: .82rem; color: var(--text-muted); margin-top: .2rem; }
+    /* ====================================================
+       📅  YEAR CALENDAR — בעל עסק
+       ==================================================== */
+    .year-view { }
+    .year-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: .75rem 1.5rem; }
+    .year-nav h2 { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+    .year-nav button { background: var(--primary); color: #fff; border: none; padding: .4rem 1rem; border-radius: var(--radius-sm); font-size: .95rem; font-weight: 600; }
 
-    /* ============================================================
-       🔔  TOAST NOTIFICATION
-       ============================================================ */
-    .toast {
-      position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%);
-      background: var(--text); color: #fff;
-      padding: .75rem 1.5rem;
-      border-radius: var(--radius-md);
-      font-size: .95rem; font-weight: 500;
-      opacity: 0; pointer-events: none;
-      transition: opacity .3s;
-      z-index: 999;
-    }
+    .months-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+    .month-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); cursor: pointer; transition: box-shadow .2s, transform .2s; }
+    .month-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .month-card-header { background: var(--primary); color: #fff; padding: .6rem 1rem; font-weight: 700; font-size: 1rem; display: flex; justify-content: space-between; align-items: center; }
+    .month-card-header .month-stats { font-size: .78rem; opacity: .85; }
+    .month-mini-grid { display: grid; grid-template-columns: repeat(7, 1fr); padding: .5rem; gap: 2px; }
+    .month-mini-cell { width: 100%; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: .7rem; border-radius: 3px; }
+    .month-mini-cell.mh { font-weight: 700; color: var(--text-muted); font-size: .62rem; }
+    .month-mini-cell.ms-green  { background: #c6f6d5; color: #276749; font-weight: 600; }
+    .month-mini-cell.ms-red    { background: #fed7d7; color: #c53030; font-weight: 600; }
+    .month-mini-cell.ms-today  { background: var(--primary); color: #fff; font-weight: 700; }
+    .month-mini-cell.ms-past   { opacity: .4; }
+
+    /* DAY DETAIL VIEW */
+    .day-detail { background: var(--surface); border-radius: var(--radius-md); border: 1px solid var(--border); padding: 1.5rem; margin-top: 1rem; }
+    .day-detail-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; flex-wrap: wrap; gap: .75rem; }
+    .day-detail-title { font-size: 1.2rem; font-weight: 700; }
+    .slot-manager { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: .5rem; margin-top: 1rem; }
+    .slot-item { border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: .5rem; text-align: center; font-size: .85rem; position: relative; }
+    .slot-item.slot-free   { border-color: var(--success); background: var(--success-light); }
+    .slot-item.slot-booked { border-color: var(--primary); background: var(--primary-light); }
+    .slot-item.slot-break  { border-color: var(--accent); background: var(--accent-light); }
+    .slot-item.slot-closed { border-color: var(--border); background: var(--bg); color: var(--text-muted); }
+    .slot-time { font-weight: 700; font-size: .95rem; }
+    .slot-label { font-size: .72rem; margin-top: .1rem; }
+    .slot-actions { margin-top: .35rem; display: flex; gap: .3rem; justify-content: center; }
+    .slot-btn { font-size: .7rem; padding: .15rem .5rem; border-radius: 3px; border: none; cursor: pointer; font-weight: 600; }
+    .slot-btn-break  { background: #fff3cd; color: #856404; }
+    .slot-btn-open   { background: var(--success-light); color: #276749; }
+    .slot-btn-close  { background: var(--danger-light); color: var(--danger); }
+    .slot-btn-cancel { background: var(--danger-light); color: var(--danger); }
+
+    /* MONTH DETAIL (expanded) */
+    .month-detail { background: var(--surface); border-radius: var(--radius-md); border: 1px solid var(--border); overflow: hidden; margin-top: 1rem; }
+    .month-detail-header { background: var(--primary); color: #fff; padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; }
+    .month-detail-header h3 { font-size: 1.2rem; font-weight: 700; }
+    .days-list { }
+    .day-row { display: flex; align-items: center; border-bottom: 1px solid var(--border); padding: .75rem 1.5rem; cursor: pointer; transition: background .12s; gap: 1rem; }
+    .day-row:last-child { border-bottom: none; }
+    .day-row:hover { background: var(--bg); }
+    .day-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+    .day-dot.green { background: var(--success); }
+    .day-dot.red   { background: var(--danger); }
+    .day-dot.gray  { background: var(--border); }
+    .day-row-date { font-weight: 700; min-width: 40px; }
+    .day-row-name { color: var(--text-muted); font-size: .88rem; min-width: 50px; }
+    .day-row-info { flex: 1; font-size: .88rem; }
+    .day-row-arrow { color: var(--text-muted); }
+
+    /* TOAST */
+    .toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%); background: var(--text); color: #fff; padding: .75rem 1.5rem; border-radius: var(--radius-md); font-size: .95rem; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 999; }
     .toast.show { opacity: 1; }
 
-    /* ============================================================
-       📱  RESPONSIVE
-       ============================================================ */
+    /* BACK BTN */
+    .back-btn { background: none; border: none; font-size: .95rem; color: var(--text-muted); margin-bottom: 1rem; cursor: pointer; display: flex; align-items: center; gap: .3rem; }
+    .back-btn:hover { color: var(--text); }
+
+    /* BREAK FORM */
+    .break-form { background: var(--accent-light); border: 1px solid var(--accent); border-radius: var(--radius-md); padding: 1rem; margin-top: 1rem; }
+    .break-form h4 { margin-bottom: .75rem; color: #856404; }
+
+    /* RESPONSIVE */
     @media (max-width: 640px) {
       .hero h1 { font-size: 2rem; }
       .form-row { grid-template-columns: 1fr; }
       .profile-header { flex-direction: column; text-align: center; }
+      .months-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 420px) {
+      .months-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-<!-- ============================================================
-     🏠  HEADER
-     ============================================================ -->
+<!-- HEADER -->
 <header class="header">
   <div class="header-inner">
-    <div class="logo" onclick="showPage(&#39;home&#39;)" style="cursor:pointer">
-      <span id="logoName">TorBook</span>
-    </div>
+    <div class="logo" onclick="showPage('home')">Book<em>ly</em></div>
     <nav class="nav-actions" id="navActions">
-      <button class="btn-outline" onclick="openModal(&#39;loginModal&#39;)">התחברות</button>
-      <button class="btn-primary" onclick="openModal(&#39;registerModal&#39;)">הרשמה</button>
+      <button class="btn-outline" onclick="openModal('loginModal')">התחברות</button>
+      <button class="btn-primary" onclick="openModal('registerModal')">הרשמה</button>
     </nav>
     <nav class="nav-actions user-menu" id="navUser" style="display:none">
-      <button class="btn-outline" onclick="showPage(&#39;businesses&#39;)" style="font-size:.85rem">עסקים</button>
-      <button class="btn-outline" onclick="showPage(&#39;dashboard&#39;)" style="font-size:.85rem">האזור שלי</button>
-      <div class="user-avatar" id="userAvatar" onclick="showPage(&#39;dashboard&#39;)">א</div>
+      <button class="btn-outline" onclick="showPage('businesses')" style="font-size:.85rem">עסקים</button>
+      <button class="btn-outline" onclick="showPage('dashboard')" style="font-size:.85rem">האזור שלי</button>
+      <div class="user-avatar" id="userAvatar" onclick="showPage('dashboard')">א</div>
       <span class="user-name" id="userName">משתמש</span>
       <button class="btn-outline" onclick="logout()" style="font-size:.82rem;color:var(--danger);border-color:var(--danger)">יציאה</button>
     </nav>
   </div>
 </header>
 
-<!-- ============================================================
-     🏠  HOME PAGE
-     ============================================================ -->
+<!-- HOME PAGE -->
 <div class="page active" id="page-home">
   <section class="hero">
-    <h1 id="heroTitle">הזמן תור בקלות</h1>
-    <p id="heroSubtitle">ספרים, קוסמטיקאיות, ועוד — כל התורים במקום אחד</p>
+    <h1>הזמן תור בקלות</h1>
+    <p>ספרים, קוסמטיקאיות, ועוד — כל התורים במקום אחד</p>
     <div class="search-bar">
       <input type="text" id="searchInput" placeholder="חפש ספר, קוסמטיקאית, עיסוי...">
       <button onclick="doSearch()">🔍 חיפוש</button>
     </div>
-    <div class="hero-btns" style="margin-top:1.5rem">
-      <button class="btn-hero-white" onclick="openModal(&#39;registerModal&#39;)">הירשם עכשיו</button>
-      <button class="btn-hero-outline" onclick="openModal(&#39;businessRegisterModal&#39;)">+ פרסם עסק</button>
+    <div class="hero-btns">
+      <button class="btn-hero-white" onclick="openModal('registerModal')">הירשם עכשיו</button>
+      <button class="btn-hero-outline" onclick="openModal('businessRegisterModal')">+ פרסם עסק</button>
     </div>
   </section>
-
   <div class="container">
-    <!-- Categories -->
-    <div class="categories" id="categoriesRow"><div class="cat-chip active" onclick="filterCat(&#39;all&#39;, this)">🌟 הכל</div><div class="cat-chip " onclick="filterCat(&#39;barber&#39;, this)">✂️ ספר</div><div class="cat-chip " onclick="filterCat(&#39;cosmetician&#39;, this)">💄 קוסמטיקאית</div><div class="cat-chip " onclick="filterCat(&#39;nails&#39;, this)">💅 ציפורניים</div><div class="cat-chip " onclick="filterCat(&#39;massage&#39;, this)">💆 עיסוי</div><div class="cat-chip " onclick="filterCat(&#39;physio&#39;, this)">🩺 פיזיותרפיה</div><div class="cat-chip " onclick="filterCat(&#39;other&#39;, this)">🔧 אחר</div></div>
-
+    <div class="categories" id="categoriesRow"></div>
     <h2 class="section-title">✂️ עסקים מובילים</h2>
-    <div class="cards-grid" id="businessesGrid">
-    <div class="card" onclick="openBooking(&#39;demo1&#39;)">
-      <div class="card-cover">✂️</div>
-      <div class="card-body">
-        <div class="card-title">ספרות אביב</div>
-        <div class="card-subtitle">תספורות גברים ונשים, עיצוב זקן, צבע</div>
-        <div style="margin-bottom:.5rem">
-          <span class="badge badge-blue">ספר</span>
-        </div>
-        <div class="card-meta">
-          <span>📍 דיזנגוף 45, תל אביב</span>
-          <span>⏱️ 30 דק׳</span>
-        </div>
-      </div>
-    </div>
-    <div class="card" onclick="openBooking(&#39;demo2&#39;)">
-      <div class="card-cover">💄</div>
-      <div class="card-body">
-        <div class="card-title">מכון יופי שרה</div>
-        <div class="card-subtitle">טיפולי פנים, הסרת שיער, עיסויים קוסמטיים</div>
-        <div style="margin-bottom:.5rem">
-          <span class="badge badge-blue">קוסמטיקאית</span>
-        </div>
-        <div class="card-meta">
-          <span>📍 רחוב בן יהודה 10, ירושלים</span>
-          <span>⏱️ 45 דק׳</span>
-        </div>
-      </div>
-    </div>
-    <div class="card" onclick="openBooking(&#39;demo3&#39;)">
-      <div class="card-cover">💅</div>
-      <div class="card-body">
-        <div class="card-title">נייל ארט עדן</div>
-        <div class="card-subtitle">ג'ל, אקריל, ציפורניים טבעיות</div>
-        <div style="margin-bottom:.5rem">
-          <span class="badge badge-blue">ציפורניים</span>
-        </div>
-        <div class="card-meta">
-          <span>📍 שדרות רוטשילד 78, תל אביב</span>
-          <span>⏱️ 60 דק׳</span>
-        </div>
-      </div>
-    </div></div>
+    <div class="cards-grid" id="businessesGrid"></div>
   </div>
 </div>
 
-<!-- ============================================================
-     🏢  BUSINESSES PAGE
-     ============================================================ -->
+<!-- BUSINESSES PAGE -->
 <div class="page" id="page-businesses">
   <div class="container">
     <h2 class="section-title">🏢 כל העסקים</h2>
-    <div class="categories" id="categoriesRow2"><div class="cat-chip active" onclick="filterCat(&#39;all&#39;, this)">🌟 הכל</div><div class="cat-chip " onclick="filterCat(&#39;barber&#39;, this)">✂️ ספר</div><div class="cat-chip " onclick="filterCat(&#39;cosmetician&#39;, this)">💄 קוסמטיקאית</div><div class="cat-chip " onclick="filterCat(&#39;nails&#39;, this)">💅 ציפורניים</div><div class="cat-chip " onclick="filterCat(&#39;massage&#39;, this)">💆 עיסוי</div><div class="cat-chip " onclick="filterCat(&#39;physio&#39;, this)">🩺 פיזיותרפיה</div><div class="cat-chip " onclick="filterCat(&#39;other&#39;, this)">🔧 אחר</div></div>
-    <div class="cards-grid" id="businessesGrid2">
-    <div class="card" onclick="openBooking(&#39;demo1&#39;)">
-      <div class="card-cover">✂️</div>
-      <div class="card-body">
-        <div class="card-title">ספרות אביב</div>
-        <div class="card-subtitle">תספורות גברים ונשים, עיצוב זקן, צבע</div>
-        <div style="margin-bottom:.5rem">
-          <span class="badge badge-blue">ספר</span>
-        </div>
-        <div class="card-meta">
-          <span>📍 דיזנגוף 45, תל אביב</span>
-          <span>⏱️ 30 דק׳</span>
-        </div>
-      </div>
-    </div>
-    <div class="card" onclick="openBooking(&#39;demo2&#39;)">
-      <div class="card-cover">💄</div>
-      <div class="card-body">
-        <div class="card-title">מכון יופי שרה</div>
-        <div class="card-subtitle">טיפולי פנים, הסרת שיער, עיסויים קוסמטיים</div>
-        <div style="margin-bottom:.5rem">
-          <span class="badge badge-blue">קוסמטיקאית</span>
-        </div>
-        <div class="card-meta">
-          <span>📍 רחוב בן יהודה 10, ירושלים</span>
-          <span>⏱️ 45 דק׳</span>
-        </div>
-      </div>
-    </div>
-    <div class="card" onclick="openBooking(&#39;demo3&#39;)">
-      <div class="card-cover">💅</div>
-      <div class="card-body">
-        <div class="card-title">נייל ארט עדן</div>
-        <div class="card-subtitle">ג'ל, אקריל, ציפורניים טבעיות</div>
-        <div style="margin-bottom:.5rem">
-          <span class="badge badge-blue">ציפורניים</span>
-        </div>
-        <div class="card-meta">
-          <span>📍 שדרות רוטשילד 78, תל אביב</span>
-          <span>⏱️ 60 דק׳</span>
-        </div>
-      </div>
-    </div></div>
+    <div class="categories" id="categoriesRow2"></div>
+    <div class="cards-grid" id="businessesGrid2"></div>
   </div>
 </div>
 
-<!-- ============================================================
-     📆  BOOKING PAGE
-     ============================================================ -->
+<!-- BOOKING PAGE -->
 <div class="page" id="page-booking">
   <div class="container" style="max-width:700px">
-    <button onclick="showPage(&#39;home&#39;)" style="background:none;border:none;font-size:.95rem;color:var(--text-muted);margin-bottom:1rem;cursor:pointer">← חזרה</button>
+    <button class="back-btn" onclick="showPage('home')">← חזרה</button>
     <div id="bookingContent"></div>
   </div>
 </div>
 
-<!-- ============================================================
-     👤  DASHBOARD PAGE
-     ============================================================ -->
+<!-- DASHBOARD PAGE -->
 <div class="page" id="page-dashboard">
   <div class="container">
     <div class="profile-header">
@@ -695,580 +316,326 @@
         <p id="dashPhone" style="margin-top:.15rem"></p>
       </div>
       <div style="margin-right:auto">
-        <button class="btn-outline" onclick="openModal(&#39;businessRegisterModal&#39;)">+ פרסם עסק שלי</button>
+        <span id="dashRoleBadge"></span>
       </div>
     </div>
-
-    <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab(&#39;tabMyAppts&#39;)">התורים שלי</button>
-      <button class="tab-btn" onclick="switchTab(&#39;tabMyBusiness&#39;)">העסק שלי</button>
-      <button class="tab-btn" onclick="switchTab(&#39;tabSettings&#39;)">הגדרות</button>
+    <div class="tabs" id="dashTabs">
+      <button class="tab-btn active" onclick="switchTab('tabMyAppts')">התורים שלי</button>
+      <button class="tab-btn" onclick="switchTab('tabMyBusiness')" id="tabBizBtn">העסק שלי</button>
+      <button class="tab-btn" onclick="switchTab('tabSettings')">הגדרות</button>
     </div>
-
     <div class="tab-panel active" id="tabMyAppts">
       <h3 style="margin-bottom:1rem;font-size:1.1rem">התורים הקרובים שלי</h3>
       <div id="myAppointmentsList"></div>
     </div>
-
     <div class="tab-panel" id="tabMyBusiness">
       <div id="myBusinessPanel"></div>
     </div>
-
     <div class="tab-panel" id="tabSettings">
       <div style="max-width:460px">
         <h3 style="margin-bottom:1rem;font-size:1.1rem">פרטים אישיים</h3>
-        <div class="form-group"><label>שם מלא</label>
-          <input id="settingsName" type="text"></div>
-        <div class="form-group"><label>מייל</label>
-          <input id="settingsEmail" type="email"></div>
-        <div class="form-group"><label>טלפון</label>
-          <input id="settingsPhone" type="tel"></div>
-        <div class="form-group"><label>כתובת</label>
-          <input id="settingsAddress" type="text"></div>
-        <div class="form-group"><label>סיסמא חדשה (השאר ריק לאי-שינוי)</label>
-          <input id="settingsPassword" type="password" placeholder="לא חובה"></div>
+        <div class="form-group"><label>שם מלא</label><input id="settingsName" type="text"></div>
+        <div class="form-group"><label>מייל</label><input id="settingsEmail" type="email"></div>
+        <div class="form-group"><label>טלפון</label><input id="settingsPhone" type="tel"></div>
+        <div class="form-group"><label>כתובת</label><input id="settingsAddress" type="text"></div>
+        <div class="form-group"><label>סיסמא חדשה (השאר ריק לאי-שינוי)</label><input id="settingsPassword" type="password" placeholder="לא חובה"></div>
         <button class="btn-primary btn-full" onclick="saveSettings()">💾 שמור שינויים</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ============================================================
-     🔐  LOGIN MODAL
-     ============================================================ -->
+<!-- LOGIN MODAL -->
 <div class="overlay" id="loginModal">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal(&#39;loginModal&#39;)">✕</button>
+    <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
     <h2>התחברות</h2>
     <div class="alert alert-danger" id="loginError"></div>
-    <div class="form-group">
-      <label>מייל / שם משתמש / טלפון</label>
-      <input type="text" id="loginIdentifier" placeholder="הכנס מייל, שם משתמש או טלפון">
-    </div>
-    <div class="form-group">
-      <label>סיסמא</label>
-      <input type="password" id="loginPassword" placeholder="הכנס סיסמא">
-    </div>
-    <div class="checkbox-row" style="margin-bottom:1rem">
-      <input type="checkbox" id="rememberMe">
-      <label for="rememberMe">זכור אותי</label>
-    </div>
+    <div class="form-group"><label>מייל / שם משתמש / טלפון</label><input type="text" id="loginIdentifier" placeholder="הכנס מייל, שם משתמש או טלפון"></div>
+    <div class="form-group"><label>סיסמא</label><input type="password" id="loginPassword" placeholder="הכנס סיסמא"></div>
+    <div class="checkbox-row" style="margin-bottom:1rem"><input type="checkbox" id="rememberMe"><label for="rememberMe">זכור אותי</label></div>
     <button class="btn-primary btn-full" onclick="doLogin()">התחבר</button>
-    <p style="text-align:center;margin-top:1rem;font-size:.88rem;color:var(--text-muted)">
-      אין לך חשבון? 
-      <a href="file:///D:/Documents/%E2%80%8F%E2%80%8F%D7%94%D7%95%D7%A8%D7%93%D7%95%D7%AA/index_1.html#" onclick="closeModal(&#39;loginModal&#39;);openModal(&#39;registerModal&#39;)">הירשם כאן</a>
-    </p>
+    <p style="text-align:center;margin-top:1rem;font-size:.88rem;color:var(--text-muted)">אין לך חשבון? <a href="#" onclick="closeModal('loginModal');openModal('registerModal')">הירשם כאן</a></p>
   </div>
 </div>
 
-<!-- ============================================================
-     📋  REGISTER MODAL
-     ============================================================ -->
+<!-- REGISTER MODAL -->
 <div class="overlay" id="registerModal">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal(&#39;registerModal&#39;)">✕</button>
-    <h2>הרשמה</h2>
+    <button class="modal-close" onclick="closeModal('registerModal')">✕</button>
+    <h2>הרשמה ל-Bookly</h2>
     <div class="alert alert-danger" id="registerError"></div>
     <div class="alert alert-success" id="registerSuccess"></div>
+    <div class="form-group"><label>שם מלא *</label><input type="text" id="regFullName" placeholder="ישראל ישראלי"></div>
+    <div class="form-group"><label>מייל *</label><input type="email" id="regEmail" placeholder="you@example.com"></div>
+    <div class="form-group"><label>מספר טלפון *</label><input type="tel" id="regPhone" placeholder="050-0000000"></div>
+    <div class="form-group"><label>כתובת *</label><input type="text" id="regAddress" placeholder="רחוב, עיר"></div>
+    <div class="form-group"><label>סיסמא *</label><input type="password" id="regPassword" placeholder="לפחות 6 תווים"></div>
+    <div class="form-group"><label>אימות סיסמא *</label><input type="password" id="regPassword2" placeholder="הכנס שוב"></div>
     <div class="form-group">
-      <label>שם מלא *</label>
-      <input type="text" id="regFullName" placeholder="ישראל ישראלי">
-    </div>
-    <div class="form-group">
-      <label>מייל *</label>
-      <input type="email" id="regEmail" placeholder="you@example.com">
-    </div>
-    <div class="form-group">
-      <label>מספר טלפון *</label>
-      <input type="tel" id="regPhone" placeholder="050-0000000">
-    </div>
-    <div class="form-group">
-      <label>כתובת *</label>
-      <input type="text" id="regAddress" placeholder="רחוב, עיר">
-    </div>
-    <div class="form-group">
-      <label>סיסמא *</label>
-      <input type="password" id="regPassword" placeholder="לפחות 6 תווים">
-    </div>
-    <div class="form-group">
-      <label>אימות סיסמא *</label>
-      <input type="password" id="regPassword2" placeholder="הכנס שוב">
+      <label>סוג חשבון *</label>
+      <select id="regRole">
+        <option value="customer">👤 לקוח — אני רוצה לקבוע תורים</option>
+        <option value="business">🏢 בעל עסק — אני מנהל תורים</option>
+      </select>
     </div>
     <button class="btn-primary btn-full" onclick="doRegister()">צור חשבון</button>
-    <p style="text-align:center;margin-top:1rem;font-size:.88rem;color:var(--text-muted)">
-      יש לך כבר חשבון?
-      <a href="file:///D:/Documents/%E2%80%8F%E2%80%8F%D7%94%D7%95%D7%A8%D7%93%D7%95%D7%AA/index_1.html#" onclick="closeModal(&#39;registerModal&#39;);openModal(&#39;loginModal&#39;)">התחבר</a>
-    </p>
+    <p style="text-align:center;margin-top:1rem;font-size:.88rem;color:var(--text-muted)">יש לך כבר חשבון? <a href="#" onclick="closeModal('registerModal');openModal('loginModal')">התחבר</a></p>
   </div>
 </div>
 
-<!-- ============================================================
-     🏢  BUSINESS REGISTER MODAL
-     ============================================================ -->
+<!-- BUSINESS REGISTER MODAL -->
 <div class="overlay" id="businessRegisterModal">
   <div class="modal" style="width:min(560px,95vw)">
-    <button class="modal-close" onclick="closeModal(&#39;businessRegisterModal&#39;)">✕</button>
+    <button class="modal-close" onclick="closeModal('businessRegisterModal')">✕</button>
     <h2>פרסם את העסק שלך</h2>
     <div class="alert alert-danger" id="bizError"></div>
     <div class="alert alert-success" id="bizSuccess"></div>
-    <div class="form-group">
-      <label>שם העסק *</label>
-      <input type="text" id="bizName" placeholder="ספרות דוד, מכון יופי שרה...">
-    </div>
-    <div class="form-group">
-      <label>קטגוריה *</label>
-      <select id="bizCategory"><option value="barber">✂️ ספר</option><option value="cosmetician">💄 קוסמטיקאית</option><option value="nails">💅 ציפורניים</option><option value="massage">💆 עיסוי</option><option value="physio">🩺 פיזיותרפיה</option><option value="other">🔧 אחר</option></select>
-    </div>
-    <div class="form-group">
-      <label>תיאור קצר</label>
-      <textarea id="bizDescription" placeholder="ספר לנו על העסק שלך..."></textarea>
+    <div class="form-group"><label>שם העסק *</label><input type="text" id="bizName" placeholder="ספרות דוד, מכון יופי שרה..."></div>
+    <div class="form-group"><label>קטגוריה *</label><select id="bizCategory"></select></div>
+    <div class="form-group"><label>תיאור קצר</label><textarea id="bizDescription" placeholder="ספר לנו על העסק שלך..."></textarea></div>
+    <div class="form-row">
+      <div class="form-group"><label>כתובת *</label><input type="text" id="bizAddress" placeholder="רחוב ומספר, עיר"></div>
+      <div class="form-group"><label>טלפון *</label><input type="tel" id="bizPhone" placeholder="050-0000000"></div>
     </div>
     <div class="form-row">
-      <div class="form-group">
-        <label>כתובת *</label>
-        <input type="text" id="bizAddress" placeholder="רחוב ומספר, עיר">
-      </div>
-      <div class="form-group">
-        <label>טלפון *</label>
-        <input type="tel" id="bizPhone" placeholder="050-0000000">
-      </div>
+      <div class="form-group"><label>שעת פתיחה</label><input type="time" id="bizOpenTime" value="09:00"></div>
+      <div class="form-group"><label>שעת סגירה</label><input type="time" id="bizCloseTime" value="18:00"></div>
     </div>
-    <div class="form-row">
-      <div class="form-group">
-        <label>שעת פתיחה</label>
-        <input type="time" id="bizOpenTime" value="09:00">
-      </div>
-      <div class="form-group">
-        <label>שעת סגירה</label>
-        <input type="time" id="bizCloseTime" value="18:00">
-      </div>
-    </div>
-    <div class="form-group">
-      <label>משך תור בדקות *</label>
-      <input type="number" id="bizSlotDuration" value="30" min="15" step="15">
-      <div class="form-hint">לדוגמה: 30 דקות לתספורת</div>
-    </div>
+    <div class="form-group"><label>משך תור בדקות *</label><input type="number" id="bizSlotDuration" value="30" min="15" step="15"><div class="form-hint">לדוגמה: 30 דקות לתספורת</div></div>
     <button class="btn-primary btn-full" onclick="saveBusiness()">✅ פרסם עסק</button>
   </div>
 </div>
 
-<!-- ============================================================
-     📅  BOOKING MODAL (confirm)
-     ============================================================ -->
+<!-- BOOKING CONFIRM MODAL -->
 <div class="overlay" id="bookingModal">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal(&#39;bookingModal&#39;)">✕</button>
+    <button class="modal-close" onclick="closeModal('bookingModal')">✕</button>
     <h2>אישור הזמנת תור</h2>
     <div id="bookingConfirmContent"></div>
     <button class="btn-primary btn-full" onclick="confirmBooking()" style="margin-top:1rem">✅ אשר תור</button>
   </div>
 </div>
 
-<!-- 🔔 Toast -->
-<div class="toast" id="toast">יש להתחבר כדי לקבוע תור</div>
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
 
-<!-- ============================================================
-     ⚙️  JAVASCRIPT — לוגיקה מלאה
-     ============================================================ -->
 <script>
 /* ============================================================
-   📦  CONFIGURATION — ערוך קטגוריות ונתוני דמו כאן
+   CONFIG
    ============================================================ */
-
-// 🏷️  קטגוריות עסקים — הוסף/הסר קטגוריות לפי צורך
 const CATEGORIES_CONFIG = [
-  { id: "all",         label: "הכל",            emoji: "🌟" },
-  { id: "barber",      label: "ספר",             emoji: "✂️" },
-  { id: "cosmetician", label: "קוסמטיקאית",      emoji: "💄" },
-  { id: "nails",       label: "ציפורניים",        emoji: "💅" },
-  { id: "massage",     label: "עיסוי",            emoji: "💆" },
-  { id: "physio",      label: "פיזיותרפיה",       emoji: "🩺" },
-  { id: "other",       label: "אחר",             emoji: "🔧" },
+  { id: "all",         label: "הכל",         emoji: "🌟" },
+  { id: "barber",      label: "ספר",          emoji: "✂️" },
+  { id: "cosmetician", label: "קוסמטיקאית",   emoji: "💄" },
+  { id: "nails",       label: "ציפורניים",     emoji: "💅" },
+  { id: "massage",     label: "עיסוי",         emoji: "💆" },
+  { id: "physio",      label: "פיזיותרפיה",    emoji: "🩺" },
+  { id: "other",       label: "אחר",           emoji: "🔧" },
 ];
 
-// 🏢  עסקי דמו — מחק/ערוך לפי צורך (ניתן גם להוסיף דרך האתר עצמו)
 const DEMO_BUSINESSES = [
-  {
-    id: "demo1",
-    ownerId: "demo",
-    name: "ספרות אביב",
-    category: "barber",
-    description: "תספורות גברים ונשים, עיצוב זקן, צבע",
-    address: "דיזנגוף 45, תל אביב",
-    phone: "052-1234567",
-    openTime: "09:00",
-    closeTime: "19:00",
-    slotDuration: 30,
-    emoji: "✂️",
-  },
-  {
-    id: "demo2",
-    ownerId: "demo",
-    name: "מכון יופי שרה",
-    category: "cosmetician",
-    description: "טיפולי פנים, הסרת שיער, עיסויים קוסמטיים",
-    address: "רחוב בן יהודה 10, ירושלים",
-    phone: "054-9876543",
-    openTime: "10:00",
-    closeTime: "18:00",
-    slotDuration: 45,
-    emoji: "💄",
-  },
-  {
-    id: "demo3",
-    ownerId: "demo",
-    name: "נייל ארט עדן",
-    category: "nails",
-    description: "ג'ל, אקריל, ציפורניים טבעיות",
-    address: "שדרות רוטשילד 78, תל אביב",
-    phone: "058-7654321",
-    openTime: "09:30",
-    closeTime: "17:00",
-    slotDuration: 60,
-    emoji: "💅",
-  },
+  { id:"demo1", ownerId:"demo", name:"ספרות אביב", category:"barber", description:"תספורות גברים ונשים, עיצוב זקן, צבע", address:"דיזנגוף 45, תל אביב", phone:"052-1234567", openTime:"09:00", closeTime:"19:00", slotDuration:30, emoji:"✂️" },
+  { id:"demo2", ownerId:"demo", name:"מכון יופי שרה", category:"cosmetician", description:"טיפולי פנים, הסרת שיער, עיסויים קוסמטיים", address:"רחוב בן יהודה 10, ירושלים", phone:"054-9876543", openTime:"10:00", closeTime:"18:00", slotDuration:45, emoji:"💄" },
+  { id:"demo3", ownerId:"demo", name:"נייל ארט עדן", category:"nails", description:"ג'ל, אקריל, ציפורניים טבעיות", address:"שדרות רוטשילד 78, תל אביב", phone:"058-7654321", openTime:"09:30", closeTime:"17:00", slotDuration:60, emoji:"💅" },
 ];
+
+const HEB_MONTHS = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+const HEB_DAYS   = ['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+const DAY_NAMES  = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
 
 /* ============================================================
-   🗄️  DATA LAYER — שמירה ב-localStorage
+   DB
    ============================================================ */
 const DB = {
-  // --- Users ---
-  getUsers()       { return JSON.parse(localStorage.getItem('tb_users')  || '[]'); },
-  saveUsers(u)     { localStorage.setItem('tb_users', JSON.stringify(u)); },
-  getUserByEmail(e){ return this.getUsers().find(u => u.email === e.toLowerCase()); },
-  getUserByPhone(p){ return this.getUsers().find(u => u.phone === p); },
-  getUserByName(n) { return this.getUsers().find(u => u.fullName === n); },
-
-  // --- Session ---
-  getSession()     { return JSON.parse(localStorage.getItem('tb_session') || sessionStorage.getItem('tb_session') || 'null'); },
-  saveSession(u, remember) {
-    const data = JSON.stringify(u);
-    if (remember) localStorage.setItem('tb_session', data);
-    else          sessionStorage.setItem('tb_session', data);
-  },
-  clearSession()   { localStorage.removeItem('tb_session'); sessionStorage.removeItem('tb_session'); },
-
-  // --- Businesses ---
-  getBusinesses()  { 
-    const saved = JSON.parse(localStorage.getItem('tb_businesses') || '[]');
-    // merge demo businesses (avoid duplicates)
-    const all = [...DEMO_BUSINESSES];
-    saved.forEach(b => { if (!all.find(x => x.id === b.id)) all.push(b); });
+  getUsers()       { return JSON.parse(localStorage.getItem('bk_users')  || '[]'); },
+  saveUsers(u)     { localStorage.setItem('bk_users', JSON.stringify(u)); },
+  getSession()     { return JSON.parse(localStorage.getItem('bk_session') || sessionStorage.getItem('bk_session') || 'null'); },
+  saveSession(u,r) { const d=JSON.stringify(u); r ? localStorage.setItem('bk_session',d) : sessionStorage.setItem('bk_session',d); },
+  clearSession()   { localStorage.removeItem('bk_session'); sessionStorage.removeItem('bk_session'); },
+  getBusinesses()  {
+    const saved = JSON.parse(localStorage.getItem('bk_businesses') || '[]');
+    const all   = [...DEMO_BUSINESSES];
+    saved.forEach(b => { if (!all.find(x=>x.id===b.id)) all.push(b); });
     return all;
   },
-  saveBusinesses(b){ localStorage.setItem('tb_businesses', JSON.stringify(b.filter(x => !x.id.startsWith('demo')))); },
-
-  // --- Appointments ---
-  getAppointments()        { return JSON.parse(localStorage.getItem('tb_appointments') || '[]'); },
-  saveAppointments(a)      { localStorage.setItem('tb_appointments', JSON.stringify(a)); },
-  getApptsByBiz(bizId, dt) { return this.getAppointments().filter(a => a.businessId === bizId && a.date === dt); },
-  getApptsByUser(userId)   { return this.getAppointments().filter(a => a.userId === userId); },
+  saveBusinesses(b){ localStorage.setItem('bk_businesses', JSON.stringify(b.filter(x=>!x.id.startsWith('demo')))); },
+  getAppointments()     { return JSON.parse(localStorage.getItem('bk_appointments') || '[]'); },
+  saveAppointments(a)   { localStorage.setItem('bk_appointments', JSON.stringify(a)); },
+  getApptsByBiz(id,dt)  { return this.getAppointments().filter(a=>a.businessId===id && a.date===dt); },
+  getApptsByUser(uid)   { return this.getAppointments().filter(a=>a.userId===uid); },
+  // Breaks: {bizId, date, time} — break slots set by owner
+  getBreaks()           { return JSON.parse(localStorage.getItem('bk_breaks') || '[]'); },
+  saveBreaks(b)         { localStorage.setItem('bk_breaks', JSON.stringify(b)); },
+  getBreaksByBiz(id,dt) { return this.getBreaks().filter(b=>b.bizId===id && b.date===dt); },
+  // Closed slots: {bizId, date, time}
+  getClosedSlots()      { return JSON.parse(localStorage.getItem('bk_closed') || '[]'); },
+  saveClosedSlots(c)    { localStorage.setItem('bk_closed', JSON.stringify(c)); },
+  getClosedByBiz(id,dt) { return this.getClosedSlots().filter(c=>c.bizId===id && c.date===dt); },
 };
 
 /* ============================================================
-   🔐  AUTH LOGIC
+   AUTH
    ============================================================ */
 let currentUser = null;
 
 function initAuth() {
-  const session = DB.getSession();
-  if (session) {
-    // refresh user data from DB
-    const fresh = DB.getUserByEmail(session.email);
-    currentUser = fresh || session;
+  const s = DB.getSession();
+  if (s) {
+    const fresh = DB.getUsers().find(u=>u.email===s.email);
+    currentUser = fresh || s;
     refreshNav();
-    // init site name from config
-    document.getElementById('logoName').textContent = SITE_CONFIG.siteName;
-    document.querySelector('.hero h1').textContent   = SITE_CONFIG.siteTagline;
   }
 }
 
 function doRegister() {
-  const fullName  = v('regFullName').trim();
-  const email     = v('regEmail').trim().toLowerCase();
-  const phone     = v('regPhone').trim();
-  const address   = v('regAddress').trim();
-  const password  = v('regPassword');
-  const password2 = v('regPassword2');
-
+  const fullName=v('regFullName').trim(), email=v('regEmail').trim().toLowerCase(),
+        phone=v('regPhone').trim(), address=v('regAddress').trim(),
+        password=v('regPassword'), password2=v('regPassword2'),
+        role=v('regRole');
   hideAlert('registerError'); hideAlert('registerSuccess');
-
-  if (!fullName || !email || !phone || !address || !password)
-    return showAlert('registerError', 'יש למלא את כל השדות המסומנים בכוכבית');
-  if (!email.includes('@'))
-    return showAlert('registerError', 'כתובת מייל לא תקינה');
-  if (password.length < 6)
-    return showAlert('registerError', 'הסיסמא חייבת להיות לפחות 6 תווים');
-  if (password !== password2)
-    return showAlert('registerError', 'הסיסמאות אינן תואמות');
-  if (DB.getUserByEmail(email))
-    return showAlert('registerError', 'כתובת המייל כבר רשומה במערכת');
-
-  const users = DB.getUsers();
-  const newUser = {
-    id: 'u_' + Date.now(),
-    fullName, email, phone, address,
-    password, // NOTE: in production — hash the password!
-    createdAt: new Date().toISOString(),
-  };
-  users.push(newUser);
-  DB.saveUsers(users);
-
-  showAlert('registerSuccess', '✅ נרשמת בהצלחה! מתחבר...');
-  setTimeout(() => {
-    closeModal('registerModal');
-    loginUser(newUser, false);
-    toast('ברוך הבא ' + newUser.fullName + '!');
-  }, 1000);
+  if (!fullName||!email||!phone||!address||!password) return showAlert('registerError','יש למלא את כל השדות המסומנים בכוכבית');
+  if (!email.includes('@')) return showAlert('registerError','כתובת מייל לא תקינה');
+  if (password.length<6) return showAlert('registerError','הסיסמא חייבת להיות לפחות 6 תווים');
+  if (password!==password2) return showAlert('registerError','הסיסמאות אינן תואמות');
+  if (DB.getUsers().find(u=>u.email===email)) return showAlert('registerError','כתובת המייל כבר רשומה');
+  const newUser = { id:'u_'+Date.now(), fullName, email, phone, address, password, role, createdAt:new Date().toISOString() };
+  const users = DB.getUsers(); users.push(newUser); DB.saveUsers(users);
+  showAlert('registerSuccess','✅ נרשמת בהצלחה!');
+  setTimeout(()=>{ closeModal('registerModal'); loginUser(newUser,false); toast('ברוך הבא '+newUser.fullName+'!'); },1000);
 }
 
 function doLogin() {
-  const identifier = v('loginIdentifier').trim().toLowerCase();
-  const password   = v('loginPassword');
-  const remember   = document.getElementById('rememberMe').checked;
+  const identifier=v('loginIdentifier').trim().toLowerCase(), password=v('loginPassword'), remember=document.getElementById('rememberMe').checked;
   hideAlert('loginError');
-
-  if (!identifier || !password)
-    return showAlert('loginError', 'יש למלא שם משתמש וסיסמא');
-
-  const users = DB.getUsers();
-  const user  = users.find(u =>
-    u.email    === identifier ||
-    u.phone    === identifier ||
-    u.phone    === v('loginIdentifier').trim() ||  // phone original case
-    u.fullName.toLowerCase() === identifier
-  );
-
-  if (!user || user.password !== password)
-    return showAlert('loginError', 'פרטי ההתחברות שגויים');
-
-  closeModal('loginModal');
-  loginUser(user, remember);
-  toast('ברוך הבא ' + user.fullName + '!');
+  if (!identifier||!password) return showAlert('loginError','יש למלא שם משתמש וסיסמא');
+  const user = DB.getUsers().find(u=>u.email===identifier||u.phone===v('loginIdentifier').trim()||u.fullName.toLowerCase()===identifier);
+  if (!user||user.password!==password) return showAlert('loginError','פרטי ההתחברות שגויים');
+  closeModal('loginModal'); loginUser(user,remember); toast('ברוך הבא '+user.fullName+'!');
 }
 
-function loginUser(user, remember) {
-  currentUser = user;
-  DB.saveSession(user, remember);
-  refreshNav();
-  showPage('home');
-}
-
-function logout() {
-  currentUser = null;
-  DB.clearSession();
-  refreshNav();
-  showPage('home');
-  toast('התנתקת בהצלחה');
-}
+function loginUser(user,remember) { currentUser=user; DB.saveSession(user,remember); refreshNav(); showPage('home'); }
+function logout() { currentUser=null; DB.clearSession(); refreshNav(); showPage('home'); toast('התנתקת בהצלחה'); }
 
 function refreshNav() {
   if (currentUser) {
-    document.getElementById('navActions').style.display = 'none';
-    document.getElementById('navUser').style.display    = 'flex';
-    const initials = currentUser.fullName.split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase();
-    document.getElementById('userAvatar').textContent = initials;
-    document.getElementById('userName').textContent   = currentUser.fullName.split(' ')[0];
+    document.getElementById('navActions').style.display='none';
+    document.getElementById('navUser').style.display='flex';
+    const initials=currentUser.fullName.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    document.getElementById('userAvatar').textContent=initials;
+    document.getElementById('userName').textContent=currentUser.fullName.split(' ')[0];
   } else {
-    document.getElementById('navActions').style.display = 'flex';
-    document.getElementById('navUser').style.display    = 'none';
+    document.getElementById('navActions').style.display='flex';
+    document.getElementById('navUser').style.display='none';
   }
 }
 
 /* ============================================================
-   🏢  BUSINESS LOGIC
+   BUSINESS
    ============================================================ */
 function saveBusiness() {
   if (!currentUser) { closeModal('businessRegisterModal'); openModal('loginModal'); return; }
-
-  const name         = v('bizName').trim();
-  const category     = v('bizCategory');
-  const description  = v('bizDescription').trim();
-  const address      = v('bizAddress').trim();
-  const phone        = v('bizPhone').trim();
-  const openTime     = v('bizOpenTime');
-  const closeTime    = v('bizCloseTime');
-  const slotDuration = parseInt(v('bizSlotDuration'));
-
+  const name=v('bizName').trim(), category=v('bizCategory'), description=v('bizDescription').trim(),
+        address=v('bizAddress').trim(), phone=v('bizPhone').trim(),
+        openTime=v('bizOpenTime'), closeTime=v('bizCloseTime'), slotDuration=parseInt(v('bizSlotDuration'));
   hideAlert('bizError'); hideAlert('bizSuccess');
-
-  if (!name || !category || !address || !phone)
-    return showAlert('bizError', 'יש למלא את כל השדות החובה');
-
-  const businesses = DB.getBusinesses();
-  const cat = CATEGORIES_CONFIG.find(c => c.id === category);
-
-  const biz = {
-    id: 'biz_' + Date.now(),
-    ownerId: currentUser.id,
-    name, category, description, address, phone,
-    openTime, closeTime, slotDuration,
-    emoji: cat ? cat.emoji : '🏢',
-    createdAt: new Date().toISOString(),
-  };
-
-  // save only non-demo businesses
-  const savedBiz = JSON.parse(localStorage.getItem('tb_businesses') || '[]');
-  savedBiz.push(biz);
-  localStorage.setItem('tb_businesses', JSON.stringify(savedBiz));
-
-  showAlert('bizSuccess', '✅ העסק פורסם בהצלחה!');
+  if (!name||!category||!address||!phone) return showAlert('bizError','יש למלא את כל השדות החובה');
+  const cat=CATEGORIES_CONFIG.find(c=>c.id===category);
+  const biz={ id:'biz_'+Date.now(), ownerId:currentUser.id, name, category, description, address, phone, openTime, closeTime, slotDuration, emoji:cat?cat.emoji:'🏢', createdAt:new Date().toISOString() };
+  const saved=JSON.parse(localStorage.getItem('bk_businesses')||'[]'); saved.push(biz);
+  localStorage.setItem('bk_businesses',JSON.stringify(saved));
+  showAlert('bizSuccess','✅ העסק פורסם בהצלחה!');
   renderBusinesses();
-  setTimeout(() => {
-    closeModal('businessRegisterModal');
-    toast('העסק שלך פורסם!');
-    showPage('dashboard');
-    loadDashboard();
-  }, 1200);
+  setTimeout(()=>{ closeModal('businessRegisterModal'); toast('העסק שלך פורסם!'); showPage('dashboard'); loadDashboard(); },1200);
 }
 
 /* ============================================================
-   📅  BOOKING LOGIC
+   BOOKING (לקוח)
    ============================================================ */
 let bookingState = {};
 
 function openBooking(bizId) {
-  if (!currentUser) {
-    toast('יש להתחבר כדי לקבוע תור');
-    openModal('loginModal');
-    return;
-  }
-
-  const biz = DB.getBusinesses().find(b => b.id === bizId);
+  if (!currentUser) { toast('יש להתחבר כדי לקבוע תור'); openModal('loginModal'); return; }
+  const biz = DB.getBusinesses().find(b=>b.id===bizId);
   if (!biz) return;
-
-  bookingState = { biz, selectedDate: null, selectedSlot: null };
-
-  const html = `
+  bookingState = { biz, selectedDate:null, selectedSlot:null };
+  document.getElementById('bookingContent').innerHTML = `
     <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:1.25rem;margin-bottom:1.5rem">
       <div style="font-size:2.5rem;margin-bottom:.5rem">${biz.emoji}</div>
       <h2 style="font-size:1.4rem;font-weight:700">${biz.name}</h2>
-      <p style="color:var(--text-muted);font-size:.9rem">${biz.description || ''}</p>
+      <p style="color:var(--text-muted);font-size:.9rem">${biz.description||''}</p>
       <p style="font-size:.85rem;margin-top:.5rem">📍 ${biz.address} &nbsp;|&nbsp; 📞 ${biz.phone}</p>
     </div>
-
     <h3 style="margin-bottom:.75rem">1️⃣ בחר תאריך</h3>
     <div id="bookingCalendar"></div>
-
-    <h3 style="margin-bottom:.75rem" id="slotsHeader" style="display:none">2️⃣ בחר שעה</h3>
-    <div class="time-slots" id="slotsContainer"></div>
-  `;
-
-  document.getElementById('bookingContent').innerHTML = html;
-  renderCalendar(biz);
+    <h3 style="margin-bottom:.75rem;display:none" id="slotsHeader">2️⃣ בחר שעה</h3>
+    <div class="time-slots" id="slotsContainer"></div>`;
+  renderBookingCalendar(biz);
   showPage('booking');
 }
 
-function renderCalendar(biz) {
-  const now   = new Date();
-  let month   = now.getMonth();
-  let year    = now.getFullYear();
-
-  function buildCal(m, y) {
-    const monthNames = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
-    const firstDay   = new Date(y, m, 1).getDay();
-    const daysInMonth= new Date(y, m+1, 0).getDate();
-    const dayNames   = ['א','ב','ג','ד','ה','ו','ש'];
-
-    const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
-
-    let cells = dayNames.map(d => `<div class="cal-cell header">${d}</div>`).join('');
-    for (let i = 0; i < firstDay; i++) cells += '<div class="cal-cell empty"></div>';
-
-    for (let d = 1; d <= daysInMonth; d++) {
-      const dateStr = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-      const isPast  = dateStr < todayStr;
-      const isToday = dateStr === todayStr;
-      const isSel   = dateStr === bookingState.selectedDate;
-
-      // check if there are available slots for that day
-      const booked  = DB.getApptsByBiz(biz.id, dateStr).map(a => a.time);
-      const allSlots= generateSlots(biz.openTime, biz.closeTime, biz.slotDuration);
-      const hasSlots= !isPast && allSlots.some(s => !booked.includes(s));
-
-      let cls = 'cal-cell';
-      if (isToday) cls += ' today';
-      if (isSel)   cls += ' selected';
-      else if (hasSlots) cls += ' has-slots';
-
-      const onclick = isPast ? '' : `onclick="selectDate('${dateStr}')"`;
-      cells += `<div class="${cls}" ${onclick} style="${isPast?'opacity:.35;cursor:not-allowed':''}">${d}</div>`;
+function renderBookingCalendar(biz) {
+  const now=new Date(); let month=now.getMonth(), year=now.getFullYear();
+  function buildCal(m,y) {
+    const firstDay=new Date(y,m,1).getDay(), daysInMonth=new Date(y,m+1,0).getDate();
+    const todayStr=dateStr(now);
+    let cells=HEB_DAYS.map(d=>`<div class="cal-cell header">${d}</div>`).join('');
+    for(let i=0;i<firstDay;i++) cells+='<div class="cal-cell empty"></div>';
+    for(let d=1;d<=daysInMonth;d++) {
+      const ds=`${y}-${pad(m+1)}-${pad(d)}`;
+      const isPast=ds<todayStr, isToday=ds===todayStr, isSel=ds===bookingState.selectedDate;
+      const booked=DB.getApptsByBiz(biz.id,ds).map(a=>a.time);
+      const breaks=DB.getBreaksByBiz(biz.id,ds).map(b=>b.time);
+      const closed=DB.getClosedByBiz(biz.id,ds).map(c=>c.time);
+      const allSlots=generateSlots(biz.openTime,biz.closeTime,biz.slotDuration);
+      const hasSlots=!isPast && allSlots.some(s=>!booked.includes(s)&&!breaks.includes(s)&&!closed.includes(s));
+      let cls='cal-cell';
+      if(isToday) cls+=' today';
+      if(isSel) cls+=' selected';
+      else if(!isPast) cls+=hasSlots?' has-slots':' no-slots';
+      const onclick=isPast?'':` onclick="selectBookingDate('${ds}')"`;
+      cells+=`<div class="${cls}"${onclick} style="${isPast?'opacity:.35;cursor:not-allowed':''}">${d}</div>`;
     }
-
-    document.getElementById('bookingCalendar').innerHTML = `
+    document.getElementById('bookingCalendar').innerHTML=`
       <div class="calendar">
         <div class="cal-header">
-          <button onclick="changeMonth(-1)">→</button>
-          <span>${monthNames[m]} ${y}</span>
-          <button onclick="changeMonth(1)">←</button>
+          <button onclick="changeBookingMonth(-1)">→</button>
+          <span>${HEB_MONTHS[m]} ${y}</span>
+          <button onclick="changeBookingMonth(1)">←</button>
         </div>
         <div class="cal-grid">${cells}</div>
       </div>`;
   }
-
-  bookingState._month = month;
-  bookingState._year  = year;
-  window.changeMonth  = (dir) => {
-    bookingState._month += dir;
-    if (bookingState._month < 0)  { bookingState._month = 11; bookingState._year--; }
-    if (bookingState._month > 11) { bookingState._month = 0;  bookingState._year++; }
-    buildCal(bookingState._month, bookingState._year);
-  };
-  window.selectDate = (dateStr) => {
-    bookingState.selectedDate = dateStr;
-    buildCal(bookingState._month, bookingState._year);
-    renderSlots(biz, dateStr);
-    document.getElementById('slotsHeader').style.display = 'block';
-  };
-
-  buildCal(month, year);
+  bookingState._month=month; bookingState._year=year;
+  window.changeBookingMonth=dir=>{ bookingState._month+=dir; if(bookingState._month<0){bookingState._month=11;bookingState._year--;} if(bookingState._month>11){bookingState._month=0;bookingState._year++;} buildCal(bookingState._month,bookingState._year); };
+  window.selectBookingDate=ds=>{ bookingState.selectedDate=ds; buildCal(bookingState._month,bookingState._year); renderSlots(biz,ds); document.getElementById('slotsHeader').style.display='block'; };
+  buildCal(month,year);
 }
 
-function generateSlots(openTime, closeTime, duration) {
-  const slots = [];
-  let [oh, om] = openTime.split(':').map(Number);
-  const [ch, cm] = closeTime.split(':').map(Number);
-  while (oh * 60 + om + duration <= ch * 60 + cm) {
-    slots.push(`${String(oh).padStart(2,'0')}:${String(om).padStart(2,'0')}`);
-    om += duration;
-    oh += Math.floor(om / 60);
-    om %= 60;
-  }
-  return slots;
-}
-
-function renderSlots(biz, dateStr) {
-  const booked = DB.getApptsByBiz(biz.id, dateStr).map(a => a.time);
-  const slots  = generateSlots(biz.openTime, biz.closeTime, biz.slotDuration);
-
-  if (!slots.length) {
-    document.getElementById('slotsContainer').innerHTML = '<p style="color:var(--text-muted)">אין שעות זמינות לתאריך זה</p>';
-    return;
-  }
-
-  document.getElementById('slotsContainer').innerHTML = slots.map(s => {
-    const isBooked = booked.includes(s);
-    const isSel    = s === bookingState.selectedSlot;
-    let cls = 'time-slot';
-    if (isBooked) cls += ' booked';
-    else if (isSel) cls += ' selected';
-    else cls += ' available';
-    const onclick = isBooked ? '' : `onclick="selectSlot('${s}')"`;
-    return `<div class="${cls}" ${onclick}>${s}${isBooked ? '<br><small>תפוס</small>' : ''}</div>`;
+function renderSlots(biz,ds) {
+  const booked=DB.getApptsByBiz(biz.id,ds).map(a=>a.time);
+  const breaks=DB.getBreaksByBiz(biz.id,ds).map(b=>b.time);
+  const closed=DB.getClosedByBiz(biz.id,ds).map(c=>c.time);
+  const slots=generateSlots(biz.openTime,biz.closeTime,biz.slotDuration);
+  if(!slots.length){ document.getElementById('slotsContainer').innerHTML='<p style="color:var(--text-muted)">אין שעות זמינות</p>'; return; }
+  document.getElementById('slotsContainer').innerHTML=slots.map(s=>{
+    const isBooked=booked.includes(s), isBreak=breaks.includes(s), isClosed=closed.includes(s), isSel=s===bookingState.selectedSlot;
+    if(isBreak) return `<div class="time-slot break">☕ ${s}<br><small>הפסקה</small></div>`;
+    if(isClosed) return `<div class="time-slot booked">${s}<br><small>סגור</small></div>`;
+    if(isBooked) return `<div class="time-slot booked">${s}<br><small>תפוס</small></div>`;
+    let cls='time-slot '+(isSel?'selected':'available');
+    return `<div class="${cls}" onclick="selectSlot('${s}')">${s}</div>`;
   }).join('');
-
-  document.getElementById('slotsHeader').textContent = '2️⃣ בחר שעה';
 }
 
-window.selectSlot = function(time) {
-  bookingState.selectedSlot = time;
-  renderSlots(bookingState.biz, bookingState.selectedDate);
-  // show confirm modal
-  document.getElementById('bookingConfirmContent').innerHTML = `
+window.selectSlot=function(time) {
+  bookingState.selectedSlot=time;
+  renderSlots(bookingState.biz,bookingState.selectedDate);
+  const d=new Date(bookingState.selectedDate);
+  document.getElementById('bookingConfirmContent').innerHTML=`
     <div style="line-height:2">
       <p><strong>עסק:</strong> ${bookingState.biz.name}</p>
-      <p><strong>תאריך:</strong> ${bookingState.selectedDate}</p>
+      <p><strong>תאריך:</strong> ${bookingState.selectedDate} — ${DAY_NAMES[d.getDay()]}</p>
       <p><strong>שעה:</strong> ${time}</p>
       <p><strong>לקוח:</strong> ${currentUser.fullName}</p>
       <p><strong>טלפון:</strong> ${currentUser.phone}</p>
@@ -1276,289 +643,413 @@ window.selectSlot = function(time) {
   openModal('bookingModal');
 };
 
-window.confirmBooking = function() {
-  const { biz, selectedDate, selectedSlot } = bookingState;
-  if (!selectedDate || !selectedSlot) return;
-
-  const appts = DB.getAppointments();
-  appts.push({
-    id:         'a_' + Date.now(),
-    businessId: biz.id,
-    businessName: biz.name,
-    userId:     currentUser.id,
-    userName:   currentUser.fullName,
-    userPhone:  currentUser.phone,
-    date:       selectedDate,
-    time:       selectedSlot,
-    bookedAt:   new Date().toISOString(),
-  });
+window.confirmBooking=function() {
+  const {biz,selectedDate,selectedSlot}=bookingState;
+  if(!selectedDate||!selectedSlot) return;
+  const appts=DB.getAppointments();
+  appts.push({ id:'a_'+Date.now(), businessId:biz.id, businessName:biz.name, userId:currentUser.id, userName:currentUser.fullName, userPhone:currentUser.phone, date:selectedDate, time:selectedSlot, bookedAt:new Date().toISOString() });
   DB.saveAppointments(appts);
   closeModal('bookingModal');
   toast('✅ התור נקבע בהצלחה!');
-  renderSlots(biz, selectedDate);
-  bookingState.selectedSlot = null;
+  renderSlots(biz,selectedDate);
+  bookingState.selectedSlot=null;
 };
 
 /* ============================================================
-   📊  DASHBOARD
+   YEAR CALENDAR (בעל עסק)
    ============================================================ */
-function loadDashboard() {
-  if (!currentUser) return;
-  const initials = currentUser.fullName.split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase();
-  document.getElementById('dashAvatar').textContent = initials;
-  document.getElementById('dashName').textContent   = currentUser.fullName;
-  document.getElementById('dashEmail').textContent  = currentUser.email;
-  document.getElementById('dashPhone').textContent  = '📞 ' + (currentUser.phone || '');
+let calState = { year: new Date().getFullYear(), biz: null, openMonth: null };
 
-  // fill settings form
-  document.getElementById('settingsName').value    = currentUser.fullName;
-  document.getElementById('settingsEmail').value   = currentUser.email;
-  document.getElementById('settingsPhone').value   = currentUser.phone || '';
-  document.getElementById('settingsAddress').value = currentUser.address || '';
-
-  // My appointments
-  const appts = DB.getApptsByUser(currentUser.id);
-  const today = new Date().toISOString().split('T')[0];
-  const upcoming = appts.filter(a => a.date >= today).sort((a,b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
-  const past     = appts.filter(a => a.date < today);
-
-  const apptsList = document.getElementById('myAppointmentsList');
-  if (!upcoming.length && !past.length) {
-    apptsList.innerHTML = '<p style="color:var(--text-muted)">אין לך תורים עדיין. <a href="#" onclick="showPage(\'home\')">הזמן תור</a></p>';
-  } else {
-    apptsList.innerHTML = '';
-    if (upcoming.length) {
-      apptsList.innerHTML += '<p style="font-weight:600;margin-bottom:.5rem;color:var(--primary)">קרובים:</p>';
-      upcoming.forEach(a => {
-        apptsList.innerHTML += `
-          <div class="appt-row">
-            <div class="appt-info">
-              <div class="appt-name">${a.businessName}</div>
-              <div class="appt-time">📅 ${a.date} &nbsp; ⏰ ${a.time}</div>
-            </div>
-            <span class="badge badge-green">מאושר</span>
-            <button onclick="cancelAppt('${a.id}')" style="background:none;border:none;color:var(--danger);font-size:.85rem;cursor:pointer">ביטול</button>
-          </div>`;
-      });
-    }
-    if (past.length) {
-      apptsList.innerHTML += '<p style="font-weight:600;margin:.75rem 0 .5rem;color:var(--text-muted)">עבר:</p>';
-      past.slice(-5).reverse().forEach(a => {
-        apptsList.innerHTML += `
-          <div class="appt-row" style="opacity:.65">
-            <div class="appt-info">
-              <div class="appt-name">${a.businessName}</div>
-              <div class="appt-time">📅 ${a.date} &nbsp; ⏰ ${a.time}</div>
-            </div>
-            <span class="badge badge-gray">עבר</span>
-          </div>`;
-      });
-    }
-  }
-
-  // My business panel
-  const myBiz = DB.getBusinesses().filter(b => b.ownerId === currentUser.id);
-  const bizPanel = document.getElementById('myBusinessPanel');
-  if (!myBiz.length) {
-    bizPanel.innerHTML = `
-      <p style="color:var(--text-muted);margin-bottom:1rem">לא פרסמת עסק עדיין.</p>
-      <button class="btn-primary" onclick="openModal('businessRegisterModal')">+ פרסם עסק עכשיו</button>`;
-  } else {
-    bizPanel.innerHTML = myBiz.map(biz => {
-      const todayAppts = DB.getApptsByBiz(biz.id, today);
-      const allAppts   = DB.getAppointments().filter(a => a.businessId === biz.id);
-      return `
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:1.25rem;margin-bottom:1rem">
-          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem">
-            <div style="font-size:2rem">${biz.emoji}</div>
-            <div><strong>${biz.name}</strong><br>
-              <span style="font-size:.85rem;color:var(--text-muted)">${biz.address}</span></div>
-          </div>
-          <div class="stats-row" style="margin-bottom:.75rem">
-            <div class="stat-card"><div class="stat-num">${todayAppts.length}</div><div class="stat-lbl">תורים היום</div></div>
-            <div class="stat-card"><div class="stat-num">${allAppts.length}</div><div class="stat-lbl">סה"כ תורים</div></div>
-          </div>
-          <h4 style="margin-bottom:.5rem;font-size:.95rem">תורים של היום:</h4>
-          ${todayAppts.length ? todayAppts.map(a => `
-            <div class="appt-row">
-              <div class="appt-info">
-                <div class="appt-name">${a.userName}</div>
-                <div class="appt-time">⏰ ${a.time} &nbsp; 📞 ${a.userPhone}</div>
-              </div>
-            </div>`).join('') : '<p style="font-size:.88rem;color:var(--text-muted)">אין תורים היום</p>'}
-        </div>`;
-    }).join('');
-  }
+function renderYearCalendar(biz) {
+  calState.biz=biz; calState.openMonth=null;
+  const cont=document.getElementById('bizCalendarContainer');
+  cont.innerHTML=buildYearView();
 }
 
-window.cancelAppt = function(apptId) {
-  if (!confirm('לבטל את התור?')) return;
-  const appts = DB.getAppointments().filter(a => a.id !== apptId);
-  DB.saveAppointments(appts);
-  toast('התור בוטל');
-  loadDashboard();
-};
-
-window.saveSettings = function() {
-  const users = DB.getUsers();
-  const idx   = users.findIndex(u => u.id === currentUser.id);
-  if (idx === -1) return;
-
-  const newPassword = document.getElementById('settingsPassword').value;
-  users[idx].fullName = document.getElementById('settingsName').value.trim();
-  users[idx].email    = document.getElementById('settingsEmail').value.trim().toLowerCase();
-  users[idx].phone    = document.getElementById('settingsPhone').value.trim();
-  users[idx].address  = document.getElementById('settingsAddress').value.trim();
-  if (newPassword) users[idx].password = newPassword;
-
-  DB.saveUsers(users);
-  currentUser = users[idx];
-  DB.saveSession(currentUser, !!localStorage.getItem('tb_session'));
-  refreshNav();
-  loadDashboard();
-  toast('הפרטים עודכנו!');
-  document.getElementById('settingsPassword').value = '';
-};
-
-/* ============================================================
-   🔍  SEARCH + RENDER BUSINESSES
-   ============================================================ */
-let activeCategory = 'all';
-
-function renderBusinesses(filter) {
-  const businesses = DB.getBusinesses();
-  let filtered = businesses;
-  if (activeCategory !== 'all') filtered = filtered.filter(b => b.category === activeCategory);
-  if (filter) {
-    const q = filter.toLowerCase();
-    filtered = filtered.filter(b => b.name.toLowerCase().includes(q) || (b.description || '').toLowerCase().includes(q));
+function buildYearView() {
+  const {year,biz}=calState;
+  const todayStr=dateStr(new Date());
+  let monthsHtml='';
+  for(let m=0;m<12;m++) {
+    const firstDay=new Date(year,m,1).getDay(), daysInMonth=new Date(year,m+1,0).getDate();
+    let cells=HEB_DAYS.map(d=>`<div class="month-mini-cell mh">${d}</div>`).join('');
+    for(let i=0;i<firstDay;i++) cells+='<div class="month-mini-cell"></div>';
+    let greenCount=0, redCount=0;
+    for(let d=1;d<=daysInMonth;d++) {
+      const ds=`${year}-${pad(m+1)}-${pad(d)}`;
+      const isPast=ds<todayStr, isToday=ds===todayStr;
+      const booked=DB.getApptsByBiz(biz.id,ds).map(a=>a.time);
+      const breaks=DB.getBreaksByBiz(biz.id,ds).map(b=>b.time);
+      const closed=DB.getClosedByBiz(biz.id,ds).map(c=>c.time);
+      const allSlots=generateSlots(biz.openTime,biz.closeTime,biz.slotDuration);
+      const hasSlots=allSlots.some(s=>!booked.includes(s)&&!breaks.includes(s)&&!closed.includes(s));
+      let cls='month-mini-cell';
+      if(isToday) cls+=' ms-today';
+      else if(isPast) cls+=' ms-past';
+      else if(hasSlots){ cls+=' ms-green'; greenCount++; }
+      else if(!isPast){ cls+=' ms-red'; redCount++; }
+      cells+=`<div class="${cls}">${d}</div>`;
+    }
+    monthsHtml+=`
+      <div class="month-card" onclick="openMonthDetail(${m})">
+        <div class="month-card-header">
+          <span>${HEB_MONTHS[m]}</span>
+          <span class="month-stats">🟢${greenCount} 🔴${redCount}</span>
+        </div>
+        <div class="month-mini-grid">${cells}</div>
+      </div>`;
   }
-
-  const html = filtered.length ? filtered.map(bizCard).join('') : '<p style="color:var(--text-muted);grid-column:1/-1">לא נמצאו עסקים תואמים</p>';
-  const g1 = document.getElementById('businessesGrid');
-  const g2 = document.getElementById('businessesGrid2');
-  if (g1) g1.innerHTML = html;
-  if (g2) g2.innerHTML = html;
-}
-
-function bizCard(biz) {
-  const cat = CATEGORIES_CONFIG.find(c => c.id === biz.category);
   return `
-    <div class="card" onclick="openBooking('${biz.id}')">
-      <div class="card-cover">${biz.emoji}</div>
-      <div class="card-body">
-        <div class="card-title">${biz.name}</div>
-        <div class="card-subtitle">${biz.description || ''}</div>
-        <div style="margin-bottom:.5rem">
-          <span class="badge badge-blue">${cat ? cat.label : biz.category}</span>
-        </div>
-        <div class="card-meta">
-          <span>📍 ${biz.address}</span>
-          <span>⏱️ ${biz.slotDuration} דק׳</span>
-        </div>
+    <div class="year-view">
+      <div class="year-nav">
+        <button onclick="changeCalYear(-1)">→ שנה קודמת</button>
+        <h2>📅 ${calState.year}</h2>
+        <button onclick="changeCalYear(1)">שנה הבאה ←</button>
       </div>
+      <div class="months-grid">${monthsHtml}</div>
+      <div id="monthDetailContainer"></div>
     </div>`;
 }
 
-function doSearch() {
-  const q = document.getElementById('searchInput').value.trim();
-  renderBusinesses(q);
-  showPage('home');
-}
+window.changeCalYear=function(dir) {
+  calState.year+=dir;
+  document.getElementById('bizCalendarContainer').innerHTML=buildYearView();
+};
 
-function buildCategories() {
-  const html = CATEGORIES_CONFIG.map(c =>
-    `<div class="cat-chip ${c.id === 'all' ? 'active' : ''}" 
-          onclick="filterCat('${c.id}', this)">${c.emoji} ${c.label}</div>`
-  ).join('');
-  const cr1 = document.getElementById('categoriesRow');
-  const cr2 = document.getElementById('categoriesRow2');
-  if (cr1) cr1.innerHTML = html;
-  if (cr2) cr2.innerHTML = html;
+window.openMonthDetail=function(m) {
+  calState.openMonth=m;
+  const {year,biz}=calState;
+  const daysInMonth=new Date(year,m+1,0).getDate();
+  const todayStr=dateStr(new Date());
+  let daysHtml='';
+  for(let d=1;d<=daysInMonth;d++) {
+    const ds=`${year}-${pad(m+1)}-${pad(d)}`;
+    const isPast=ds<todayStr;
+    const dayOfWeek=new Date(ds).getDay();
+    const booked=DB.getApptsByBiz(biz.id,ds);
+    const breaks=DB.getBreaksByBiz(biz.id,ds);
+    const closed=DB.getClosedByBiz(biz.id,ds);
+    const allSlots=generateSlots(biz.openTime,biz.closeTime,biz.slotDuration);
+    const freeCount=allSlots.filter(s=>!booked.find(a=>a.time===s)&&!breaks.find(b=>b.time===s)&&!closed.find(c=>c.time===s)).length;
+    const hasSlots=!isPast && freeCount>0;
+    let dotClass=isPast?'gray':hasSlots?'green':'red';
+    let info=isPast?'עבר':`${freeCount} תורים פנויים | ${booked.length} מוזמנים`;
+    daysHtml+=`
+      <div class="day-row" onclick="${isPast?'':'openDayDetail(\''+ds+'\')'}" style="${isPast?'opacity:.5;cursor:default':''}">
+        <div class="day-dot ${dotClass}"></div>
+        <div class="day-row-date">${d}</div>
+        <div class="day-row-name">יום ${DAY_NAMES[dayOfWeek]}</div>
+        <div class="day-row-info">${info}</div>
+        ${!isPast?'<div class="day-row-arrow">←</div>':''}
+      </div>`;
+  }
+  const cont=document.getElementById('monthDetailContainer');
+  cont.innerHTML=`
+    <div class="month-detail" style="margin-top:1.5rem">
+      <div class="month-detail-header">
+        <h3>📅 ${HEB_MONTHS[m]} ${year}</h3>
+        <button onclick="document.getElementById('monthDetailContainer').innerHTML=''" style="background:rgba(255,255,255,.2);border:none;color:#fff;padding:.3rem .8rem;border-radius:4px;cursor:pointer">✕ סגור</button>
+      </div>
+      <div class="days-list">${daysHtml}</div>
+    </div>`;
+  cont.scrollIntoView({behavior:'smooth',block:'start'});
+};
 
-  // populate bizCategory select
-  const sel = document.getElementById('bizCategory');
-  if (sel) {
-    sel.innerHTML = CATEGORIES_CONFIG.filter(c => c.id !== 'all').map(c =>
-      `<option value="${c.id}">${c.emoji} ${c.label}</option>`
-    ).join('');
+window.openDayDetail=function(ds) {
+  const {biz}=calState;
+  const d=new Date(ds);
+  const booked=DB.getApptsByBiz(biz.id,ds);
+  const breaks=DB.getBreaksByBiz(biz.id,ds).map(b=>b.time);
+  const closed=DB.getClosedByBiz(biz.id,ds).map(c=>c.time);
+  const allSlots=generateSlots(biz.openTime,biz.closeTime,biz.slotDuration);
+
+  let slotsHtml=allSlots.map(s=>{
+    const appt=booked.find(a=>a.time===s);
+    const isBreak=breaks.includes(s), isClosed=closed.includes(s);
+    if(appt) return `
+      <div class="slot-item slot-booked">
+        <div class="slot-time">${s}</div>
+        <div class="slot-label">👤 ${appt.userName}</div>
+        <div class="slot-label">📞 ${appt.userPhone}</div>
+        <div class="slot-actions">
+          <button class="slot-btn slot-btn-cancel" onclick="cancelApptByOwner('${appt.id}','${ds}')">ביטול</button>
+        </div>
+      </div>`;
+    if(isBreak) return `
+      <div class="slot-item slot-break">
+        <div class="slot-time">${s}</div>
+        <div class="slot-label">☕ הפסקה</div>
+        <div class="slot-actions">
+          <button class="slot-btn slot-btn-open" onclick="removeBreak('${biz.id}','${ds}','${s}')">פתח</button>
+        </div>
+      </div>`;
+    if(isClosed) return `
+      <div class="slot-item slot-closed">
+        <div class="slot-time">${s}</div>
+        <div class="slot-label">🚫 סגור</div>
+        <div class="slot-actions">
+          <button class="slot-btn slot-btn-open" onclick="removeClosed('${biz.id}','${ds}','${s}')">פתח</button>
+        </div>
+      </div>`;
+    return `
+      <div class="slot-item slot-free">
+        <div class="slot-time">${s}</div>
+        <div class="slot-label">✅ פנוי</div>
+        <div class="slot-actions">
+          <button class="slot-btn slot-btn-break" onclick="addBreak('${biz.id}','${ds}','${s}')">הפסקה</button>
+          <button class="slot-btn slot-btn-close" onclick="addClosed('${biz.id}','${ds}','${s}')">סגור</button>
+        </div>
+      </div>`;
+  }).join('');
+
+  // inject into month detail or create panel
+  const existing=document.getElementById('dayDetailPanel');
+  if(existing) existing.remove();
+  const panel=document.createElement('div');
+  panel.id='dayDetailPanel';
+  panel.className='day-detail';
+  panel.innerHTML=`
+    <div class="day-detail-header">
+      <div>
+        <div class="day-detail-title">📅 יום ${DAY_NAMES[d.getDay()]} — ${d.getDate()} ${HEB_MONTHS[d.getMonth()]} ${d.getFullYear()}</div>
+        <div style="color:var(--text-muted);font-size:.88rem;margin-top:.2rem">${booked.length} מוזמנים | ${allSlots.length-booked.length-breaks.length-closed.length} פנויים</div>
+      </div>
+      <button onclick="document.getElementById('dayDetailPanel').remove()" style="background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--text-muted)">✕</button>
+    </div>
+    <div class="slot-manager">${slotsHtml}</div>`;
+  document.getElementById('monthDetailContainer').appendChild(panel);
+  panel.scrollIntoView({behavior:'smooth',block:'start'});
+};
+
+/* Break / Close slot management */
+window.addBreak=function(bizId,ds,time) {
+  const breaks=DB.getBreaks();
+  if(!breaks.find(b=>b.bizId===bizId&&b.date===ds&&b.time===time)) breaks.push({bizId,date:ds,time});
+  DB.saveBreaks(breaks); toast('☕ הפסקה נוספה'); openDayDetail(ds);
+};
+window.removeBreak=function(bizId,ds,time) {
+  DB.saveBreaks(DB.getBreaks().filter(b=>!(b.bizId===bizId&&b.date===ds&&b.time===time)));
+  toast('✅ ההפסקה הוסרה'); openDayDetail(ds);
+};
+window.addClosed=function(bizId,ds,time) {
+  const c=DB.getClosedSlots();
+  if(!c.find(x=>x.bizId===bizId&&x.date===ds&&x.time===time)) c.push({bizId,date:ds,time});
+  DB.saveClosedSlots(c); toast('🚫 השעה נסגרה'); openDayDetail(ds);
+};
+window.removeClosed=function(bizId,ds,time) {
+  DB.saveClosedSlots(DB.getClosedSlots().filter(c=>!(c.bizId===bizId&&c.date===ds&&c.time===time)));
+  toast('✅ השעה נפתחה'); openDayDetail(ds);
+};
+window.cancelApptByOwner=function(apptId,ds) {
+  if(!confirm('לבטל את התור?')) return;
+  DB.saveAppointments(DB.getAppointments().filter(a=>a.id!==apptId));
+  toast('התור בוטל'); openDayDetail(ds);
+};
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+function loadDashboard() {
+  if (!currentUser) return;
+  const initials=currentUser.fullName.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  document.getElementById('dashAvatar').textContent=initials;
+  document.getElementById('dashName').textContent=currentUser.fullName;
+  document.getElementById('dashEmail').textContent=currentUser.email;
+  document.getElementById('dashPhone').textContent='📞 '+(currentUser.phone||'');
+  const badge=document.getElementById('dashRoleBadge');
+  badge.innerHTML=currentUser.role==='business'?'<span class="badge badge-orange">🏢 בעל עסק</span>':'<span class="badge badge-blue">👤 לקוח</span>';
+
+  // settings
+  document.getElementById('settingsName').value=currentUser.fullName;
+  document.getElementById('settingsEmail').value=currentUser.email;
+  document.getElementById('settingsPhone').value=currentUser.phone||'';
+  document.getElementById('settingsAddress').value=currentUser.address||'';
+
+  // my appointments
+  const appts=DB.getApptsByUser(currentUser.id);
+  const today=dateStr(new Date());
+  const upcoming=appts.filter(a=>a.date>=today).sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time));
+  const past=appts.filter(a=>a.date<today);
+  const list=document.getElementById('myAppointmentsList');
+  if(!upcoming.length&&!past.length) {
+    list.innerHTML='<p style="color:var(--text-muted)">אין לך תורים עדיין. <a href="#" onclick="showPage(\'home\')">הזמן תור</a></p>';
+  } else {
+    list.innerHTML='';
+    if(upcoming.length) {
+      list.innerHTML+='<p style="font-weight:600;margin-bottom:.5rem;color:var(--primary)">קרובים:</p>';
+      upcoming.forEach(a=>{
+        const d=new Date(a.date);
+        list.innerHTML+=`<div class="appt-row">
+          <div class="appt-info">
+            <div class="appt-name">${a.businessName}</div>
+            <div class="appt-time">📅 ${a.date} (${DAY_NAMES[d.getDay()]}) &nbsp; ⏰ ${a.time}</div>
+          </div>
+          <span class="badge badge-green">מאושר</span>
+          <button onclick="cancelAppt('${a.id}')" style="background:none;border:none;color:var(--danger);font-size:.85rem;cursor:pointer">ביטול</button>
+        </div>`;
+      });
+    }
+    if(past.length) {
+      list.innerHTML+='<p style="font-weight:600;margin:.75rem 0 .5rem;color:var(--text-muted)">עבר:</p>';
+      past.slice(-5).reverse().forEach(a=>{
+        list.innerHTML+=`<div class="appt-row" style="opacity:.65">
+          <div class="appt-info">
+            <div class="appt-name">${a.businessName}</div>
+            <div class="appt-time">📅 ${a.date} &nbsp; ⏰ ${a.time}</div>
+          </div>
+          <span class="badge badge-gray">עבר</span>
+        </div>`;
+      });
+    }
+  }
+
+  // my business panel
+  const myBiz=DB.getBusinesses().filter(b=>b.ownerId===currentUser.id);
+  const bizPanel=document.getElementById('myBusinessPanel');
+  if(!myBiz.length) {
+    bizPanel.innerHTML=`<p style="color:var(--text-muted);margin-bottom:1rem">לא פרסמת עסק עדיין.</p><button class="btn-primary" onclick="openModal('businessRegisterModal')">+ פרסם עסק עכשיו</button>`;
+  } else {
+    const biz=myBiz[0];
+    calState.biz=biz; calState.year=new Date().getFullYear();
+    const todayAppts=DB.getApptsByBiz(biz.id,dateStr(new Date()));
+    bizPanel.innerHTML=`
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:1.25rem;margin-bottom:1.5rem">
+        <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem">
+          <div style="font-size:2rem">${biz.emoji}</div>
+          <div><strong>${biz.name}</strong><br><span style="font-size:.85rem;color:var(--text-muted)">${biz.address}</span></div>
+        </div>
+        <div class="stats-row" style="margin-bottom:.75rem">
+          <div class="stat-card"><div class="stat-num">${todayAppts.length}</div><div class="stat-lbl">תורים היום</div></div>
+          <div class="stat-card"><div class="stat-num">${DB.getAppointments().filter(a=>a.businessId===biz.id).length}</div><div class="stat-lbl">סה"כ תורים</div></div>
+        </div>
+        <h4 style="margin-bottom:.5rem;font-size:.95rem">תורים היום (${dateStr(new Date())}):</h4>
+        ${todayAppts.length?todayAppts.map(a=>`
+          <div class="appt-row">
+            <div class="appt-info">
+              <div class="appt-name">${a.userName}</div>
+              <div class="appt-time">⏰ ${a.time} &nbsp; 📞 ${a.userPhone}</div>
+            </div>
+          </div>`).join(''):'<p style="font-size:.88rem;color:var(--text-muted)">אין תורים היום</p>'}
+      </div>
+      <h3 style="margin-bottom:1rem;font-size:1.1rem">📅 לוח שנה שנתי — ניהול תורים</h3>
+      <div id="bizCalendarContainer"></div>`;
+    renderYearCalendar(biz);
   }
 }
 
-window.filterCat = function(id, el) {
-  activeCategory = id;
-  document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
-  document.querySelectorAll('.cat-chip').forEach(c => {
-    if (c.textContent.trim() === el.textContent.trim()) c.classList.add('active');
-  });
+window.cancelAppt=function(apptId) {
+  if(!confirm('לבטל את התור?')) return;
+  DB.saveAppointments(DB.getAppointments().filter(a=>a.id!==apptId));
+  toast('התור בוטל'); loadDashboard();
+};
+
+window.saveSettings=function() {
+  const users=DB.getUsers(), idx=users.findIndex(u=>u.id===currentUser.id);
+  if(idx===-1) return;
+  const newPassword=document.getElementById('settingsPassword').value;
+  users[idx].fullName=document.getElementById('settingsName').value.trim();
+  users[idx].email=document.getElementById('settingsEmail').value.trim().toLowerCase();
+  users[idx].phone=document.getElementById('settingsPhone').value.trim();
+  users[idx].address=document.getElementById('settingsAddress').value.trim();
+  if(newPassword) users[idx].password=newPassword;
+  DB.saveUsers(users); currentUser=users[idx]; DB.saveSession(currentUser,!!localStorage.getItem('bk_session'));
+  refreshNav(); loadDashboard(); toast('הפרטים עודכנו!');
+  document.getElementById('settingsPassword').value='';
+};
+
+/* ============================================================
+   SEARCH + RENDER
+   ============================================================ */
+let activeCategory='all';
+
+function renderBusinesses(filter) {
+  let filtered=DB.getBusinesses();
+  if(activeCategory!=='all') filtered=filtered.filter(b=>b.category===activeCategory);
+  if(filter) { const q=filter.toLowerCase(); filtered=filtered.filter(b=>b.name.toLowerCase().includes(q)||(b.description||'').toLowerCase().includes(q)); }
+  const html=filtered.length?filtered.map(bizCard).join(''):'<p style="color:var(--text-muted);grid-column:1/-1">לא נמצאו עסקים תואמים</p>';
+  const g1=document.getElementById('businessesGrid'), g2=document.getElementById('businessesGrid2');
+  if(g1) g1.innerHTML=html; if(g2) g2.innerHTML=html;
+}
+
+function bizCard(biz) {
+  const cat=CATEGORIES_CONFIG.find(c=>c.id===biz.category);
+  return `<div class="card" onclick="openBooking('${biz.id}')">
+    <div class="card-cover">${biz.emoji}</div>
+    <div class="card-body">
+      <div class="card-title">${biz.name}</div>
+      <div class="card-subtitle">${biz.description||''}</div>
+      <div style="margin-bottom:.5rem"><span class="badge badge-blue">${cat?cat.label:biz.category}</span></div>
+      <div class="card-meta"><span>📍 ${biz.address}</span><span>⏱️ ${biz.slotDuration} דק׳</span></div>
+    </div>
+  </div>`;
+}
+
+function doSearch() { const q=document.getElementById('searchInput').value.trim(); renderBusinesses(q); showPage('home'); }
+window.doSearch=doSearch;
+
+function buildCategories() {
+  const html=CATEGORIES_CONFIG.map(c=>`<div class="cat-chip ${c.id==='all'?'active':''}" onclick="filterCat('${c.id}',this)">${c.emoji} ${c.label}</div>`).join('');
+  ['categoriesRow','categoriesRow2'].forEach(id=>{ const el=document.getElementById(id); if(el) el.innerHTML=html; });
+  const sel=document.getElementById('bizCategory');
+  if(sel) sel.innerHTML=CATEGORIES_CONFIG.filter(c=>c.id!=='all').map(c=>`<option value="${c.id}">${c.emoji} ${c.label}</option>`).join('');
+}
+
+window.filterCat=function(id,el) {
+  activeCategory=id;
+  document.querySelectorAll('.cat-chip').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.cat-chip').forEach(c=>{ if(c.textContent.trim()===el.textContent.trim()) c.classList.add('active'); });
   renderBusinesses();
 };
 
 /* ============================================================
-   🧭  PAGE NAVIGATION
+   NAVIGATION
    ============================================================ */
-window.showPage = function(name) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById('page-' + name).classList.add('active');
-  if (name === 'dashboard') loadDashboard();
-  window.scrollTo(0, 0);
+window.showPage=function(name) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  if(name==='dashboard') loadDashboard();
+  window.scrollTo(0,0);
 };
 
-/* ============================================================
-   🪟  MODAL HELPERS
-   ============================================================ */
-window.openModal  = function(id) { document.getElementById(id).classList.add('open'); };
-window.closeModal = function(id) { document.getElementById(id).classList.remove('open'); };
-// close on backdrop click
-document.querySelectorAll('.overlay').forEach(o => {
-  o.addEventListener('click', e => { if (e.target === o) o.classList.remove('open'); });
-});
+window.openModal =function(id){ document.getElementById(id).classList.add('open'); };
+window.closeModal=function(id){ document.getElementById(id).classList.remove('open'); };
+document.querySelectorAll('.overlay').forEach(o=>{ o.addEventListener('click',e=>{ if(e.target===o) o.classList.remove('open'); }); });
 
-/* ============================================================
-   📣  UI HELPERS
-   ============================================================ */
-function v(id) { return document.getElementById(id).value; }
-function showAlert(id, msg) {
-  const el = document.getElementById(id);
-  if (el) { el.textContent = msg; el.classList.add('show'); }
-}
-function hideAlert(id) {
-  const el = document.getElementById(id);
-  if (el) { el.textContent = ''; el.classList.remove('show'); }
-}
-
-let toastTimer;
-window.toast = function(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
-};
-
-window.switchTab = function(id) {
-  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+window.switchTab=function(id) {
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   event.target.classList.add('active');
 };
 
 /* ============================================================
-   🚀  INIT
+   HELPERS
    ============================================================ */
-document.addEventListener('DOMContentLoaded', () => {
-  // Apply config
-  document.title = SITE_CONFIG.siteName + ' — ' + SITE_CONFIG.siteTagline;
-  document.documentElement.style.setProperty('--primary', SITE_CONFIG.primaryColor);
-  document.documentElement.style.setProperty('--accent',  SITE_CONFIG.accentColor);
-  document.getElementById('logoName').textContent = SITE_CONFIG.siteName;
-  document.querySelector('#page-home .hero h1').textContent = SITE_CONFIG.siteTagline;
+function v(id) { return document.getElementById(id).value; }
+function pad(n) { return String(n).padStart(2,'0'); }
+function dateStr(d) { return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
 
-  initAuth();
-  buildCategories();
-  renderBusinesses();
+function generateSlots(openTime,closeTime,duration) {
+  const slots=[]; let [oh,om]=openTime.split(':').map(Number); const [ch,cm]=closeTime.split(':').map(Number);
+  while(oh*60+om+duration<=ch*60+cm) { slots.push(`${pad(oh)}:${pad(om)}`); om+=duration; oh+=Math.floor(om/60); om%=60; }
+  return slots;
+}
+
+function showAlert(id,msg) { const el=document.getElementById(id); if(el){el.textContent=msg;el.classList.add('show');} }
+function hideAlert(id)     { const el=document.getElementById(id); if(el){el.textContent='';el.classList.remove('show');} }
+
+let toastTimer;
+window.toast=function(msg) {
+  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),3000);
+};
+
+/* ============================================================
+   INIT
+   ============================================================ */
+document.addEventListener('DOMContentLoaded',()=>{
+  initAuth(); buildCategories(); renderBusinesses();
 });
 </script>
-
-
-</body></html>
+</body>
+</html>
